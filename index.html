@@ -3,976 +3,1041 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Revenue Growth Planner</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<title>GTM Planner — RivoAxis</title>
+<link rel="icon" type="image/png" href="data:image/png;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/4gHYSUNDX1BST0ZJTEUAAQEAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlkZXNjAAAA8AAAACRyWFlaAAABFAAAABRnWFlaAAABKAAAABRiWFlaAAABPAAAABR3dHB0AAABUAAAABRyVFJDAAABZAAAAChnVFJDAAABZAAAAChiVFJDAAABZAAAAChjcHJ0AAABjAAAADxtbHVjAAAAAAAAAAEAAAAMZW5VUwAAAAgAAAAcAHMAUgBHAEJYWVogAAAAAAAAb6IAADj1AAADkFhZWiAAAAAAAABimQAAt4UAABjaWFlaIAAAAAAAACSgAAAPhAAAts9YWVogAAAAAAAA9tYAAQAAAADTLXBhcmEAAAAAAAQAAAACZmYAAPKnAAANWQAAE9AAAApbAAAAAAAAAABtbHVjAAAAAAAAAAEAAAAMZW5VUwAAACAAAAAcAEcAbwBvAGcAbABlACAASQBuAGMALgAgADIAMAAxADb/2wBDAAUDBAQEAwUEBAQFBQUGBwwIBwcHBw8LCwkMEQ8SEhEPERETFhwXExQaFRERGCEYGh0dHx8fExciJCIeJBweHx7/2wBDAQUFBQcGBw4ICA4eFBEUHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh7/wAARCAAgACADASIAAhEBAxEB/8QAGQAAAwADAAAAAAAAAAAAAAAAAQYHAAUI/8QAIRAAAgICAgIDAQAAAAAAAAAAAQIDBAAFBhESIQcTMRT/xAAVAQEBAAAAAAAAAAAAAAAAAAAAAf/EABQRAQAAAAAAAAAAAAAAAAAAAAD/2gAMAwEAAhEDEQA/AOS8BPXs+sOVL4U+PNjvb9HeWKE38a3K707C2K5heVJx5QyozeY8wrBT1+geip7EEtwZYvnPgsep1FXa63XxRvHbutuJWuQNIZJJ1+ohEkYiPosEUDvoFiB2cjuUHH34r5tS4rWsa+1ra0wv7fW2XtTQrJ/JFA7mR1UgkuVkIB/VHkR76xCzMDf895A/I+QTW5FgkSGWWOtYEPjNJB9jGISH9YqpABPvroEnodL+HBgf/9k=">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-:root {
-  --ink: #0d0d0d;
-  --ink-2: #444;
-  --ink-3: #888;
-  --ink-4: #bbb;
-  --paper: #faf9f6;
-  --paper-2: #f2f0eb;
-  --paper-3: #e8e5de;
-  --line: #e0ddd6;
-  --green: #1a6b4a;
-  --green-bg: #edf7f2;
-  --red: #c0392b;
-  --red-bg: #fdf0ee;
-  --amber: #b7791f;
-  --amber-bg: #fef9ec;
-  --blue: #1a4f8a;
-  --blue-bg: #eff4fb;
-  --accent: #0d0d0d;
-  --radius: 6px;
-  --radius-lg: 12px;
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#f5f5f0;--surface:#fff;--surface2:#f9f9f7;--border:#e4e4de;
+  --text:#1a1a1a;--muted:#7a7a7a;--subtle:#b0b0a8;
+  --font:"Plus Jakarta Sans",sans-serif;--mono:"JetBrains Mono",monospace;
+  --purple:#6c63ff;--green:#00b97a;--orange:#ff7043;--blue:#2196f3;
+  --yellow:#f5a623;--pink:#e91e8c;--red:#f03e3e;
 }
-* { box-sizing: border-box; margin: 0; padding: 0; }
-html { font-size: 15px; }
-body {
-  font-family: 'DM Sans', sans-serif;
-  background: var(--paper);
-  color: var(--ink);
-  min-height: 100vh;
-  font-weight: 400;
-  line-height: 1.6;
+.dark-mode{--bg:#0f0f12;--surface:#18181c;--surface2:#222228;--border:#2e2e38;--text:#f0f0f8;--muted:#8888aa;--subtle:#4a4a5a}
+html,body{height:100%;background:var(--bg);color:var(--text);font-family:var(--font);-webkit-font-smoothing:antialiased;font-size:14px;transition:background 0.2s,color 0.2s}
+.shell{display:flex;height:100vh;overflow:hidden}
+.sidebar{width:216px;min-width:216px;background:var(--surface);border-right:1px solid var(--border);display:flex;flex-direction:column;overflow-y:auto;transition:transform 0.25s}
+.logo-wrap{padding:14px 16px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:10px;text-decoration:none;cursor:pointer}
+.logo-wrap:hover{background:var(--surface2)}
+.logo-icon{width:26px;height:26px;flex-shrink:0;object-fit:contain}
+.logo-name{font-size:14px;font-weight:700;letter-spacing:-0.3px;color:var(--text)}
+.logo-tag{font-size:10px;color:var(--muted);font-family:var(--mono);margin-top:1px}
+.nav{padding:8px 0;flex:1}
+.nav-item{display:flex;align-items:center;gap:9px;padding:9px 16px;cursor:pointer;font-size:13px;font-weight:500;color:var(--muted);transition:all 0.15s;border-left:2px solid transparent;user-select:none}
+.nav-item:hover{color:var(--text);background:var(--surface2)}
+.nav-item.active{color:var(--purple);border-left-color:var(--purple);background:rgba(108,99,255,0.07)}
+.nav-icon{width:15px;height:15px;flex-shrink:0;opacity:0.5}
+.nav-item.active .nav-icon{opacity:1}
+.nav-badge{margin-left:auto;background:#fee2e2;color:var(--red);font-size:10px;font-family:var(--mono);font-weight:500;padding:1px 6px;border-radius:10px}
+.sidebar-bottom{padding:14px 16px;border-top:1px solid var(--border)}
+.book-btn{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;padding:9px 12px;background:var(--purple);color:#fff;border:none;border-radius:8px;font-family:var(--font);font-size:13px;font-weight:600;cursor:pointer;text-decoration:none;transition:opacity 0.15s}
+.book-btn:hover{opacity:0.85}
+.hamburger{display:none;position:fixed;top:10px;left:10px;z-index:200;background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:8px 10px;cursor:pointer;font-size:16px;line-height:1;color:var(--text)}
+.overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.3);z-index:150}
+@media(max-width:700px){
+  .hamburger{display:block}
+  .sidebar{position:fixed;left:0;top:0;height:100vh;z-index:160;transform:translateX(-100%)}
+  .sidebar.open{transform:translateX(0)}
+  .overlay.open{display:block}
+  .topbar{padding-left:52px!important}
+  .two-col{grid-template-columns:1fr!important}
+  .cards-row{grid-template-columns:1fr 1fr!important}
 }
-
-/* ── HEADER ─────────────────────────────── */
-.site-header {
-  background: var(--ink);
-  color: white;
-  padding: 0 2.5rem;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  height: 60px;
-  position: sticky;
-  top: 0;
-  z-index: 100;
-}
-.logo {
-  font-family: 'DM Serif Display', serif;
-  font-size: 1.25rem;
-  letter-spacing: -0.01em;
-  color: white;
-}
-.logo span { color: #888; font-style: italic; }
-.header-tag {
-  font-size: 11px;
-  letter-spacing: .12em;
-  text-transform: uppercase;
-  color: #666;
-  font-weight: 500;
-}
-
-/* ── LAYOUT ─────────────────────────────── */
-.app-body {
-  display: grid;
-  grid-template-columns: 320px 1fr;
-  min-height: calc(100vh - 60px);
-}
-
-/* ── SIDEBAR ─────────────────────────────── */
-.sidebar {
-  background: white;
-  border-right: 1px solid var(--line);
-  padding: 2rem 1.5rem;
-  position: sticky;
-  top: 60px;
-  height: calc(100vh - 60px);
-  overflow-y: auto;
-}
-.sidebar-title {
-  font-family: 'DM Serif Display', serif;
-  font-size: 1.1rem;
-  margin-bottom: .25rem;
-  color: var(--ink);
-}
-.sidebar-sub {
-  font-size: 12px;
-  color: var(--ink-3);
-  margin-bottom: 1.75rem;
-  line-height: 1.5;
-}
-.input-group { margin-bottom: 1.25rem; }
-.input-label {
-  display: block;
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: .06em;
-  text-transform: uppercase;
-  color: var(--ink-3);
-  margin-bottom: 6px;
-}
-.input-field {
-  width: 100%;
-  padding: 10px 12px;
-  font-size: 15px;
-  font-weight: 500;
-  font-family: 'DM Mono', monospace;
-  background: var(--paper);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  color: var(--ink);
-  transition: border-color .15s, box-shadow .15s;
-  outline: none;
-}
-.input-field:focus {
-  border-color: var(--ink);
-  box-shadow: 0 0 0 3px rgba(13,13,13,.07);
-}
-.input-hint {
-  font-size: 11px;
-  color: var(--ink-4);
-  margin-top: 4px;
-  line-height: 1.4;
-}
-.input-divider {
-  height: 1px;
-  background: var(--line);
-  margin: 1.5rem 0;
-}
-.bench-toggle {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  cursor: pointer;
-  padding: 10px 0;
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: .05em;
-  text-transform: uppercase;
-  color: var(--ink-3);
-  border: none;
-  background: none;
-  width: 100%;
-}
-.bench-toggle .chevron {
-  font-size: 10px;
-  transition: transform .2s;
-}
-.bench-toggle.open .chevron { transform: rotate(180deg); }
-.bench-section { display: none; }
-.bench-section.open { display: block; }
-.bench-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 6px 0;
-  border-bottom: 1px dashed var(--line);
-  gap: 8px;
-}
-.bench-label { font-size: 12px; color: var(--ink-2); flex: 1; line-height: 1.3; }
-.bench-input {
-  width: 88px;
-  padding: 4px 8px;
-  font-size: 12px;
-  font-family: 'DM Mono', monospace;
-  text-align: right;
-  background: var(--paper);
-  border: 1px solid var(--line);
-  border-radius: 4px;
-  color: var(--ink);
-  outline: none;
-}
-.bench-input:focus { border-color: var(--ink); }
-
-/* ── MAIN ─────────────────────────────── */
-.main { padding: 2rem 2.5rem; }
-
-/* ── TABS ─────────────────────────────── */
-.tabs {
-  display: flex;
-  gap: 0;
-  border-bottom: 2px solid var(--line);
-  margin-bottom: 2rem;
-}
-.tab-btn {
-  padding: 10px 18px;
-  font-size: 13px;
-  font-weight: 500;
-  font-family: 'DM Sans', sans-serif;
-  background: none;
-  border: none;
-  color: var(--ink-3);
-  cursor: pointer;
-  border-bottom: 2px solid transparent;
-  margin-bottom: -2px;
-  transition: color .15s, border-color .15s;
-}
-.tab-btn:hover { color: var(--ink); }
-.tab-btn.active { color: var(--ink); border-bottom-color: var(--ink); font-weight: 600; }
-.panel { display: none; }
-.panel.active { display: block; }
-
-/* ── METRIC CARDS ─────────────────────── */
-.section-head {
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: .1em;
-  text-transform: uppercase;
-  color: var(--ink-3);
-  margin-bottom: 10px;
-  margin-top: 1.75rem;
-}
-.section-head:first-child { margin-top: 0; }
-.metrics-grid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0,1fr));
-  gap: 10px;
-  margin-bottom: 4px;
-}
-.metrics-3 { grid-template-columns: repeat(3, minmax(0,1fr)); }
-.metrics-5 { grid-template-columns: repeat(5, minmax(0,1fr)); }
-.metric-card {
-  background: white;
-  border: 1px solid var(--line);
-  border-radius: var(--radius-lg);
-  padding: 14px 14px 12px;
-}
-.metric-card.green { border-left: 3px solid var(--green); }
-.metric-card.red   { border-left: 3px solid var(--red); }
-.metric-card.blue  { border-left: 3px solid var(--blue); }
-.metric-card.amber { border-left: 3px solid var(--amber); }
-.mc-label {
-  font-size: 11px;
-  color: var(--ink-3);
-  font-weight: 500;
-  margin-bottom: 6px;
-  line-height: 1.3;
-}
-.mc-value {
-  font-family: 'DM Mono', monospace;
-  font-size: 18px;
-  font-weight: 500;
-  color: var(--ink);
-  line-height: 1;
-}
-.mc-value.big { font-size: 22px; }
-.mc-sub { font-size: 11px; color: var(--ink-4); margin-top: 4px; }
-.metric-card.green .mc-value { color: var(--green); }
-.metric-card.red   .mc-value { color: var(--red); }
-.metric-card.blue  .mc-value { color: var(--blue); }
-.metric-card.amber .mc-value { color: var(--amber); }
-
-/* ── RUNWAY BAR ─────────────────────────── */
-.runway-track {
-  height: 4px;
-  background: var(--paper-3);
-  border-radius: 2px;
-  margin-top: 8px;
-  overflow: hidden;
-}
-.runway-fill {
-  height: 100%;
-  border-radius: 2px;
-  transition: width .4s ease;
-  background: var(--green);
-}
-.runway-fill.warn { background: var(--amber); }
-.runway-fill.danger { background: var(--red); }
-
-/* ── CHARTS ─────────────────────────────── */
-.chart-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-.chart-card {
-  background: white;
-  border: 1px solid var(--line);
-  border-radius: var(--radius-lg);
-  padding: 1.25rem;
-}
-.chart-head {
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: .04em;
-  color: var(--ink-2);
-  margin-bottom: 4px;
-}
-.chart-legend {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-  margin-bottom: 12px;
-}
-.legend-item {
-  display: flex;
-  align-items: center;
-  gap: 5px;
-  font-size: 11px;
-  color: var(--ink-3);
-}
-.legend-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 2px;
-  flex-shrink: 0;
-}
-.legend-dot.dashed {
-  background: none;
-  border: 1.5px dashed currentColor;
-  border-radius: 0;
-}
-
-/* ── TABLE ─────────────────────────────── */
-.table-scroll { overflow-x: auto; border-radius: var(--radius-lg); border: 1px solid var(--line); }
-table { width: 100%; border-collapse: collapse; font-size: 12px; background: white; }
-thead th {
-  background: var(--ink);
-  color: rgba(255,255,255,.7);
-  padding: 10px 12px;
-  text-align: right;
-  font-weight: 500;
-  font-family: 'DM Mono', monospace;
-  font-size: 11px;
-  white-space: nowrap;
-  position: sticky;
-  top: 0;
-}
-thead th:first-child { text-align: left; border-radius: 0; }
-tbody td {
-  padding: 8px 12px;
-  text-align: right;
-  border-bottom: 1px solid var(--line);
-  font-family: 'DM Mono', monospace;
-  font-size: 11.5px;
-  color: var(--ink-2);
-  white-space: nowrap;
-}
-tbody td:first-child { text-align: left; font-weight: 600; color: var(--ink-3); font-family: 'DM Sans', sans-serif; font-size: 12px; }
-tbody tr:hover td { background: var(--paper); }
-tbody tr:last-child td { border-bottom: none; }
-.td-green { color: var(--green) !important; font-weight: 600 !important; }
-.td-red   { color: var(--red) !important; }
-.td-amber { color: var(--amber) !important; }
-.badge {
-  display: inline-block;
-  padding: 2px 7px;
-  border-radius: 20px;
-  font-size: 10px;
-  font-weight: 600;
-  font-family: 'DM Sans', sans-serif;
-}
-.badge-green { background: var(--green-bg); color: var(--green); }
-.badge-red   { background: var(--red-bg);   color: var(--red); }
-
-/* ── SCENARIOS ─────────────────────────── */
-.sc-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 16px; }
-.sc-card {
-  border-radius: var(--radius-lg);
-  border: 1px solid var(--line);
-  padding: 1.25rem;
-  background: white;
-}
-.sc-card.down { border-top: 3px solid var(--red); }
-.sc-card.base { border-top: 3px solid var(--green); }
-.sc-card.up   { border-top: 3px solid var(--amber); }
-.sc-badge {
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: .1em;
-  text-transform: uppercase;
-  margin-bottom: 12px;
-  display: block;
-}
-.sc-card.down .sc-badge { color: var(--red); }
-.sc-card.base .sc-badge { color: var(--green); }
-.sc-card.up   .sc-badge { color: var(--amber); }
-.sc-row {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  padding: 6px 0;
-  border-bottom: 1px solid var(--line);
-  gap: 8px;
-}
-.sc-row:last-child { border-bottom: none; }
-.sc-row-label { font-size: 12px; color: var(--ink-3); }
-.sc-row-val {
-  font-size: 13px;
-  font-weight: 500;
-  font-family: 'DM Mono', monospace;
-  color: var(--ink);
-}
-.sc-divider {
-  height: 1px;
-  background: var(--line);
-  margin: 8px 0;
-}
-
-/* ── SENSITIVITY ─────────────────────────── */
-.sens-title {
-  font-size: 12px;
-  font-weight: 600;
-  color: var(--ink-2);
-  margin-bottom: 10px;
-  margin-top: 1.5rem;
-}
-.sens-title:first-child { margin-top: 0; }
-.sens-table { width: 100%; border-collapse: collapse; font-size: 12px; }
-.sens-table th, .sens-table td {
-  padding: 7px 10px;
-  text-align: center;
-  border: 1px solid var(--line);
-  font-family: 'DM Mono', monospace;
-  font-size: 11px;
-}
-.sens-table th { background: var(--ink); color: rgba(255,255,255,.75); font-weight: 500; }
-.sens-table td { background: white; }
-.sens-heat-low  { background: #fef9ec !important; color: var(--amber); }
-.sens-heat-mid  { background: #edf7f2 !important; color: var(--green); }
-.sens-heat-high { background: #e8f5ff !important; color: var(--blue); }
-.sens-base      { background: var(--ink) !important; color: white !important; font-weight: 600 !important; }
-
-/* ── FOOTER ─────────────────────────────── */
-.site-footer {
-  text-align: center;
-  padding: 2rem;
-  font-size: 11px;
-  color: var(--ink-4);
-  border-top: 1px solid var(--line);
-  margin-top: 2rem;
-}
-
-/* ── ANIMATIONS ─────────────────────────── */
-@keyframes fadeUp {
-  from { opacity: 0; transform: translateY(8px); }
-  to   { opacity: 1; transform: translateY(0); }
-}
-.panel.active { animation: fadeUp .2s ease; }
+.main{flex:1;display:flex;flex-direction:column;overflow:hidden;min-width:0}
+.topbar{background:var(--surface);border-bottom:1px solid var(--border);padding:10px 20px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;min-height:58px}
+.inp-group{display:flex;flex-direction:column;gap:4px;flex:1;min-width:120px;max-width:200px}
+.inp-label{font-size:11px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:var(--muted);font-family:var(--mono)}
+.inp-row{display:flex;align-items:center;background:var(--surface2);border:1px solid var(--border);border-radius:8px;overflow:hidden;transition:border-color 0.15s}
+.inp-row:focus-within{border-color:var(--purple);box-shadow:0 0 0 3px rgba(108,99,255,0.08)}
+.inp-pre{padding:0 8px;font-size:12px;color:var(--muted);font-family:var(--mono);border-right:1px solid var(--border);height:32px;display:flex;align-items:center;background:var(--surface2);white-space:nowrap}
+.inp-f{background:transparent;border:none;outline:none;color:var(--text);font-family:var(--mono);font-size:13px;font-weight:500;padding:0 8px;height:32px;width:100%}
+.inp-f::-webkit-inner-spin-button{-webkit-appearance:none}
+.inp-sub{font-size:10px;color:var(--subtle);font-family:var(--mono);margin-top:2px}
+.horizon-group{display:flex;flex-direction:column;gap:4px;min-width:170px}
+.horizon-controls{display:flex;align-items:center;gap:8px}
+.horizon-slider{-webkit-appearance:none;appearance:none;height:4px;border-radius:2px;background:var(--border);outline:none;flex:1;cursor:pointer}
+.horizon-slider::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;border-radius:50%;background:var(--purple);cursor:pointer;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,0.2)}
+.horizon-pill{background:rgba(108,99,255,0.1);color:var(--purple);font-family:var(--mono);font-size:12px;font-weight:600;padding:3px 9px;border-radius:20px;white-space:nowrap}
+.custom-inp{width:52px;padding:3px 6px;border:1px solid var(--border);border-radius:6px;font-family:var(--mono);font-size:12px;background:var(--surface2);color:var(--text);outline:none;text-align:center;height:26px}
+.custom-inp:focus{border-color:var(--purple)}
+.date-group{display:flex;flex-direction:column;gap:2px}
+.date-today-label{font-size:10px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:var(--muted);font-family:var(--mono)}
+.date-chip{font-size:13px;font-family:var(--mono);font-weight:500;color:var(--text);background:var(--surface2);border:1px solid var(--border);padding:5px 10px;border-radius:8px;white-space:nowrap}
+.topbar-right{display:flex;align-items:center;gap:10px;margin-left:auto;flex-wrap:wrap}
+.preset-wrap{display:flex;flex-direction:column;gap:4px}
+.preset-btns{display:flex;gap:4px}
+.preset-btn{padding:0 10px;height:32px;border:1px solid var(--border);border-radius:6px;background:var(--surface);color:var(--muted);font-size:12px;font-weight:600;cursor:pointer;font-family:var(--font);transition:all 0.15s}
+.preset-btn:hover,.preset-btn.ap{border-color:var(--purple);color:var(--purple);background:rgba(108,99,255,0.07)}
+.dark-toggle{display:flex;align-items:center;gap:6px;cursor:pointer;user-select:none}
+.toggle-track{width:36px;height:20px;border-radius:10px;background:var(--border);position:relative;transition:background 0.2s;flex-shrink:0}
+.toggle-thumb{width:14px;height:14px;border-radius:50%;background:#fff;position:absolute;top:3px;left:3px;transition:left 0.2s;box-shadow:0 1px 3px rgba(0,0,0,0.2)}
+.dark-mode .toggle-track{background:var(--purple)}
+.dark-mode .toggle-thumb{left:19px}
+.toggle-label{font-size:11px;color:var(--muted);font-family:var(--mono)}
+.adv-btn{display:flex;align-items:center;gap:5px;padding:0 12px;height:32px;border:1px solid var(--border);border-radius:8px;background:var(--surface);color:var(--muted);font-family:var(--font);font-size:12px;font-weight:600;cursor:pointer;white-space:nowrap;transition:all 0.15s}
+.adv-btn:hover{border-color:var(--purple);color:var(--purple)}
+.adv-arrow{font-size:9px;transition:transform 0.2s;display:inline-block}
+.adv-arrow.open{transform:rotate(90deg)}
+.adv-panel{background:var(--surface2);border-bottom:1px solid var(--border);padding:10px 20px;display:none;flex-direction:column;gap:8px}
+.adv-panel.open{display:flex}
+.adv-panel-label{font-size:12px;font-weight:600;color:var(--text)}
+.adv-panel-sub{font-size:11px;color:var(--muted);font-style:italic;margin-bottom:4px}
+.adv-fields{display:flex;gap:10px;flex-wrap:wrap}
+.adv-group{display:flex;flex-direction:column;gap:4px;min-width:110px;flex:1}
+.recalc-bar{height:2px;background:linear-gradient(90deg,var(--purple),var(--green));transform:scaleX(0);transform-origin:left}
+.recalc-bar.go{animation:rcalc 0.35s ease-out forwards}
+@keyframes rcalc{0%{transform:scaleX(0)}70%{transform:scaleX(0.85)}100%{transform:scaleX(1)}}
+.content{flex:1;overflow-y:auto;padding:22px;background:var(--bg)}
+.tab-pane{display:none}.tab-pane.active{display:block}
+.page-hd{margin-bottom:18px}
+.page-title{font-size:20px;font-weight:700;letter-spacing:-0.4px;color:var(--text)}
+.page-sub{font-size:13px;color:var(--muted);margin-top:3px}
+.section-hd{font-size:14px;font-weight:600;color:var(--text);margin:20px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--border)}
+.state-hd{font-size:16px;font-weight:700;color:var(--text);margin:18px 0 10px;letter-spacing:-0.2px}
+.err-box{background:#fff5f5;border:1px solid #fecaca;border-radius:10px;padding:12px 16px;margin-bottom:14px;font-size:13px;color:#dc2626;display:none}
+.err-box.show{display:block}
+.verdict{border-radius:12px;padding:18px 20px;margin-bottom:18px;border:1.5px solid}
+.verdict.viable{background:#f0fdf6;border-color:#86efac}
+.verdict.not-viable{background:#fff5f5;border-color:#fca5a5}
+.dark-mode .verdict.viable{background:rgba(0,185,122,0.08);border-color:rgba(0,185,122,0.3)}
+.dark-mode .verdict.not-viable{background:rgba(240,62,62,0.08);border-color:rgba(240,62,62,0.3)}
+.v-top{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:14px;flex-wrap:wrap}
+.v-left{flex:1;min-width:200px}
+.v-status{font-size:22px;font-weight:700;margin-bottom:4px}
+.verdict.viable .v-status{color:#15803d}
+.verdict.not-viable .v-status{color:#dc2626}
+.v-sentence{font-size:13px;color:var(--muted);line-height:1.5;margin-bottom:6px}
+.v-constraint{display:inline-block;font-size:11px;font-weight:600;font-family:var(--mono);padding:3px 10px;border-radius:20px;background:rgba(0,0,0,0.06);color:var(--text)}
+.dark-mode .v-constraint{background:rgba(255,255,255,0.08)}
+.conf-wrap{min-width:220px;max-width:280px}
+.conf-label{font-size:11px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:var(--muted);font-family:var(--mono);margin-bottom:6px}
+.conf-bar-outer{height:14px;border-radius:7px;background:var(--border);overflow:hidden;margin-bottom:5px}
+.conf-bar-inner{height:100%;border-radius:7px;transition:width 0.6s cubic-bezier(.4,0,.2,1)}
+.conf-num{font-size:22px;font-weight:700;font-family:var(--mono);margin-bottom:3px}
+.conf-interp{font-size:11px;color:var(--muted);line-height:1.5}
+.v-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-bottom:12px}
+.v-item{background:rgba(255,255,255,0.65);border-radius:8px;padding:9px 12px}
+.dark-mode .v-item{background:rgba(255,255,255,0.05)}
+.v-item-label{font-size:10px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:var(--muted);font-family:var(--mono);margin-bottom:3px}
+.v-item-val{font-size:13px;font-weight:600;color:var(--text)}
+.v-action{padding:11px 14px;background:rgba(255,255,255,0.7);border-radius:8px;font-size:13px;color:var(--text);line-height:1.6;margin-bottom:12px;border-left:3px solid var(--purple)}
+.dark-mode .v-action{background:rgba(255,255,255,0.05)}
+.v-cta{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;border-radius:10px;background:rgba(108,99,255,0.08);border:1px solid rgba(108,99,255,0.2);flex-wrap:wrap}
+.v-cta-text{font-size:13px;color:var(--text);line-height:1.5}
+.v-cta-text span{display:block;font-size:12px;color:var(--muted);margin-top:2px}
+.v-cta-btn{display:flex;align-items:center;gap:6px;padding:9px 18px;background:var(--purple);color:#fff;border:none;border-radius:8px;font-family:var(--font);font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap;text-decoration:none;transition:opacity 0.15s}
+.v-cta-btn:hover{opacity:0.85}
+.feasibility{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:14px 18px;margin-bottom:16px}
+.feas-title{font-size:11px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:var(--muted);font-family:var(--mono);margin-bottom:10px}
+.feas-row{display:flex;align-items:center;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--border);font-size:13px}
+.feas-row:last-child{border-bottom:none;font-weight:600}
+.feas-label{color:var(--muted);font-size:12px}
+.feas-val{font-family:var(--mono);font-weight:500}
+.feas-val.ok{color:var(--green)}.feas-val.bad{color:var(--red)}.feas-val.warn{color:var(--yellow)}
+.cards-row{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:10px;margin-bottom:18px}
+.mc{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:13px 15px;border-top:3px solid var(--border)}
+.mc.ac-purple{border-top-color:var(--purple)}.mc.ac-green{border-top-color:var(--green)}
+.mc.ac-orange{border-top-color:var(--orange)}.mc.ac-blue{border-top-color:var(--blue)}
+.mc.ac-yellow{border-top-color:var(--yellow)}.mc.ac-pink{border-top-color:var(--pink)}
+.mc.ac-red{border-top-color:var(--red)}.mc.ac-danger{border-top-color:var(--red);background:#fff8f8}
+.dark-mode .mc.ac-danger{background:rgba(240,62,62,0.08)}
+.mc-label{font-size:11px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:var(--muted);font-family:var(--mono);margin-bottom:5px}
+.mc-val{font-size:21px;font-weight:700;letter-spacing:-0.5px;color:var(--text)}
+.mc-sub{font-size:12px;color:var(--muted);margin-top:3px}
+.proj-box{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:16px 18px;margin-bottom:16px}
+.proj-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px}
+.proj-item{background:var(--surface2);border-radius:8px;padding:10px 12px}
+.proj-item-label{font-size:10px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:var(--muted);font-family:var(--mono);margin-bottom:4px}
+.proj-item-val{font-size:16px;font-weight:700;color:var(--text)}
+.proj-item-sub{font-size:11px;color:var(--muted);margin-top:2px}
+.flags{display:flex;flex-direction:column;gap:8px;margin-bottom:18px}
+.flag{display:flex;align-items:flex-start;gap:11px;padding:11px 14px;border-radius:10px;cursor:pointer;transition:transform 0.15s,box-shadow 0.15s;border:1px solid}
+.flag:hover{transform:translateX(3px);box-shadow:0 2px 8px rgba(0,0,0,0.06)}
+.flag.risk{background:#fff5f5;border-color:#fecaca}
+.flag.warn{background:#fffbeb;border-color:#fde68a}
+.flag.tip{background:#f0fdf6;border-color:#bbf7d0}
+.dark-mode .flag.risk{background:rgba(240,62,62,0.08);border-color:rgba(240,62,62,0.3)}
+.dark-mode .flag.warn{background:rgba(245,166,35,0.08);border-color:rgba(245,166,35,0.3)}
+.dark-mode .flag.tip{background:rgba(0,185,122,0.08);border-color:rgba(0,185,122,0.3)}
+.flag-icon{font-size:14px;margin-top:1px;flex-shrink:0}
+.flag-body{flex:1}
+.flag-title{font-size:13px;font-weight:600;margin-bottom:2px}
+.flag.risk .flag-title{color:#dc2626}.flag.warn .flag-title{color:#d97706}.flag.tip .flag-title{color:#059669}
+.flag-desc{font-size:12px;color:var(--muted);line-height:1.5}
+.flag-arr{font-size:12px;color:var(--subtle);align-self:center;margin-left:4px}
+.chart-card{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:16px 18px;margin-bottom:14px}
+.chart-title{font-size:11px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:var(--muted);font-family:var(--mono);margin-bottom:12px}
+.chart-wrap{position:relative;height:200px;width:100%}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}
+.fnl-row{display:flex;align-items:center;gap:10px;margin-bottom:9px}
+.fnl-name{font-size:11px;font-weight:600;color:var(--muted);font-family:var(--mono);text-transform:uppercase;width:80px;text-align:right;flex-shrink:0}
+.fnl-outer{flex:1;height:26px;background:var(--surface2);border-radius:6px;overflow:hidden}
+.fnl-inner{height:100%;border-radius:6px;display:flex;align-items:center;padding-left:10px;font-size:12px;font-weight:600;font-family:var(--mono);color:#fff;transition:width 0.5s cubic-bezier(.4,0,.2,1);min-width:48px}
+.fnl-pct{font-size:11px;color:var(--muted);font-family:var(--mono);width:38px;flex-shrink:0}
+.prog-wrap{margin-bottom:9px}
+.prog-hd{display:flex;justify-content:space-between;margin-bottom:4px}
+.prog-name{font-size:11px;color:var(--muted);font-family:var(--mono);text-transform:uppercase;letter-spacing:0.04em}
+.prog-val{font-size:12px;font-weight:600;font-family:var(--mono)}
+.prog-outer{height:6px;background:var(--surface2);border-radius:3px;overflow:hidden}
+.prog-inner{height:100%;border-radius:3px;transition:width 0.5s}
+.tbl{width:100%;border-collapse:collapse;font-size:13px}
+.tbl th{text-align:left;padding:8px 10px;font-size:11px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:var(--muted);font-family:var(--mono);border-bottom:1px solid var(--border);background:var(--surface2)}
+.tbl td{padding:9px 10px;border-bottom:1px solid var(--border);color:var(--text);font-family:var(--mono);font-size:12px}
+.tbl tr:last-child td{border-bottom:none}
+.tbl tr:hover td{background:var(--surface2)}
+.bdg{display:inline-block;padding:2px 8px;border-radius:20px;font-size:10px;font-weight:600;font-family:var(--mono)}
+.bdg-ok{background:#dcfce7;color:#16a34a}.bdg-warn{background:#fef9c3;color:#ca8a04}.bdg-bad{background:#fee2e2;color:#dc2626}
+.ch-scroll-wrap{overflow-x:auto}
+.ch-editor{background:var(--surface);border:1px solid var(--border);border-radius:10px;overflow:hidden;margin-bottom:10px;min-width:460px}
+.ch-editor-head,.ch-row{display:grid;grid-template-columns:1.6fr 70px 70px 40px 32px;gap:6px;padding:8px 12px;align-items:center}
+.ch-editor-head{background:var(--surface2);border-bottom:1px solid var(--border);font-size:10px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:var(--muted);font-family:var(--mono)}
+.ch-row{border-bottom:1px solid var(--border)}
+.ch-row:last-child{border-bottom:none}
+.ch-inp{background:var(--surface2);border:1px solid var(--border);border-radius:6px;padding:4px 8px;font-family:var(--mono);font-size:12px;color:var(--text);outline:none;width:100%;transition:border-color 0.15s}
+.ch-inp:focus{border-color:var(--purple)}
+.ch-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0;display:inline-block;margin-right:6px}
+.ch-name-wrap{display:flex;align-items:center}
+.ch-remove{width:28px;height:28px;border:1px solid var(--border);border-radius:6px;background:transparent;color:var(--muted);cursor:pointer;font-size:14px;display:flex;align-items:center;justify-content:center;transition:all 0.15s}
+.ch-remove:hover{border-color:var(--red);color:var(--red)}
+.ch-add-btn{display:flex;align-items:center;gap:6px;padding:8px 14px;border:1px dashed var(--border);border-radius:8px;background:transparent;color:var(--muted);font-family:var(--font);font-size:13px;font-weight:500;cursor:pointer;width:100%;transition:all 0.15s;margin-bottom:10px}
+.ch-add-btn:hover{border-color:var(--purple);color:var(--purple)}
+.ch-total-wrap{display:flex;align-items:center;gap:10px;margin-bottom:10px;flex-wrap:wrap}
+.ch-total{font-size:12px;font-family:var(--mono);color:var(--muted);padding:5px 10px;background:var(--surface2);border-radius:6px;border:1px solid var(--border)}
+.ch-total.over{color:var(--red);border-color:rgba(240,62,62,0.3)}
+.normalize-btn{padding:5px 12px;border:1px solid var(--purple);border-radius:6px;background:transparent;color:var(--purple);font-size:12px;font-weight:600;font-family:var(--font);cursor:pointer;transition:all 0.15s}
+.normalize-btn:hover{background:rgba(108,99,255,0.08)}
+.sdr-anchor{background:rgba(108,99,255,0.06);border:1px solid rgba(108,99,255,0.2);border-radius:10px;padding:14px 18px;margin-bottom:16px}
+.sdr-anchor-main{font-size:20px;font-weight:700;color:var(--purple);font-family:var(--mono);margin-bottom:6px}
+.sdr-anchor-derives{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:8px}
+.sdr-derive-item{font-size:12px;font-family:var(--mono);color:var(--muted)}
+.sdr-derive-item strong{color:var(--text)}
+.sdr-inp-wrap{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:14px 18px;margin-bottom:14px}
+.sdr-inp-title{font-size:11px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:var(--muted);font-family:var(--mono);margin-bottom:10px}
+.sdr-inp-row{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.sdr-suggestion{font-size:13px;color:var(--muted);font-family:var(--mono)}
+.sdr-suggestion strong{color:var(--purple);font-size:15px}
+.sdr-inp{width:68px;padding:6px 10px;border-radius:8px;border:2px solid var(--border);font-family:var(--mono);font-size:15px;font-weight:600;text-align:center;outline:none;color:var(--text);background:var(--surface2);transition:border-color 0.2s,background 0.2s}
+.sdr-inp.ok{border-color:var(--green);background:#f0fdf6;color:#15803d}
+.sdr-inp.warn{border-color:var(--yellow);background:#fffbeb;color:#d97706}
+.sdr-inp.bad{border-color:var(--red);background:#fff5f5;color:#dc2626}
+.sdr-status{font-size:12px;font-weight:600}
+.sdr-status.ok{color:var(--green)}.sdr-status.warn{color:var(--yellow)}.sdr-status.bad{color:var(--red)}
+.hire-schedule{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:14px 18px;margin-bottom:14px}
+.hire-title{font-size:11px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:var(--muted);font-family:var(--mono);margin-bottom:3px}
+.hire-sub{font-size:12px;color:var(--muted);margin-bottom:10px}
+.hire-grid{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:6px}
+.hire-sdr{display:flex;flex-direction:column;gap:4px;align-items:center}
+.hire-sdr-label{font-size:11px;font-weight:600;font-family:var(--mono);color:var(--muted)}
+.hire-mo-inp{width:58px;padding:5px 6px;border-radius:7px;border:1.5px solid var(--border);font-family:var(--mono);font-size:13px;font-weight:600;text-align:center;outline:none;color:var(--text);background:var(--surface2);transition:border-color 0.2s}
+.hire-mo-inp:focus{border-color:var(--purple)}
+.hire-mo-inp.cash-warn{border-color:var(--red);background:#fff5f5}
+.hire-note{font-size:12px;color:var(--muted);font-family:var(--mono)}
+.alloc-note{font-size:12px;color:var(--muted);font-style:italic;margin-bottom:12px;padding:8px 12px;background:var(--surface2);border-radius:8px;border-left:3px solid var(--purple)}
+.alloc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;margin-bottom:14px}
+.alloc-card{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:11px 13px}
+.alloc-label{font-size:10px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:var(--muted);font-family:var(--mono);margin-bottom:4px}
+.alloc-val{font-size:18px;font-weight:700;letter-spacing:-0.3px}
+.alloc-sub{font-size:11px;color:var(--muted);margin-top:2px}
+.tool-card{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:13px 15px;display:flex;align-items:flex-start;gap:11px;margin-bottom:8px}
+.t-priority{font-size:9px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;padding:3px 9px;border-radius:20px;font-family:var(--mono);white-space:nowrap;margin-top:2px}
+.t-must{background:#ede9ff;color:var(--purple)}.t-nice{background:#dcfce7;color:#16a34a}.t-opt{background:var(--surface2);color:var(--muted)}
+.t-info{flex:1}
+.t-name{font-size:14px;font-weight:600;color:var(--text)}
+.t-cat{font-size:11px;color:var(--muted);font-family:var(--mono);margin-top:2px}
+.t-why{font-size:12px;color:var(--muted);margin-top:5px;line-height:1.5}
+.t-right{display:flex;flex-direction:column;align-items:flex-end;gap:6px;flex-shrink:0}
+.t-cost{font-size:13px;font-weight:600;font-family:var(--mono);color:var(--purple);white-space:nowrap}
+.t-visit{font-size:12px;font-weight:600;color:var(--purple);text-decoration:none;padding:4px 10px;border:1px solid rgba(108,99,255,0.3);border-radius:6px;white-space:nowrap;transition:all 0.15s}
+.t-visit:hover{background:rgba(108,99,255,0.08)}
 </style>
 </head>
 <body>
-
-<header class="site-header">
-  <div class="logo">Revenue Growth Planner <span>for Sales Leaders</span></div>
-  <div class="header-tag">5 inputs · full forecast</div>
-</header>
-
-<div class="app-body">
-
-<!-- ── SIDEBAR ── -->
-<aside class="sidebar">
-  <div class="sidebar-title">Your 5 inputs</div>
-  <div class="sidebar-sub">Change any value and every output updates instantly.</div>
-
-  <div class="input-group">
-    <label class="input-label">Cash in bank ($)</label>
-    <input class="input-field" type="number" id="i_cash" value="500000">
-    <div class="input-hint">Total capital available to deploy</div>
+<button class="hamburger" onclick="toggleSidebar()">&#9776;</button>
+<div class="overlay" id="overlay" onclick="toggleSidebar()"></div>
+<div class="shell">
+<nav class="sidebar" id="sidebar">
+  <a class="logo-wrap" href="https://www.rivoaxis.com" target="_blank">
+    <img class="logo-icon" src="data:image/png;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/4gHYSUNDX1BST0ZJTEUAAQEAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlkZXNjAAAA8AAAACRyWFlaAAABFAAAABRnWFlaAAABKAAAABRiWFlaAAABPAAAABR3dHB0AAABUAAAABRyVFJDAAABZAAAAChnVFJDAAABZAAAAChiVFJDAAABZAAAAChjcHJ0AAABjAAAADxtbHVjAAAAAAAAAAEAAAAMZW5VUwAAAAgAAAAcAHMAUgBHAEJYWVogAAAAAAAAb6IAADj1AAADkFhZWiAAAAAAAABimQAAt4UAABjaWFlaIAAAAAAAACSgAAAPhAAAts9YWVogAAAAAAAA9tYAAQAAAADTLXBhcmEAAAAAAAQAAAACZmYAAPKnAAANWQAAE9AAAApbAAAAAAAAAABtbHVjAAAAAAAAAAEAAAAMZW5VUwAAACAAAAAcAEcAbwBvAGcAbABlACAASQBuAGMALgAgADIAMAAxADb/2wBDAAUDBAQEAwUEBAQFBQUGBwwIBwcHBw8LCwkMEQ8SEhEPERETFhwXExQaFRERGCEYGh0dHx8fExciJCIeJBweHx7/2wBDAQUFBQcGBw4ICA4eFBEUHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh7/wAARCAAgACADASIAAhEBAxEB/8QAGQAAAwADAAAAAAAAAAAAAAAAAQYHAAUI/8QAIRAAAgICAgIDAQAAAAAAAAAAAQIDBAAFBhESIQcTMRT/xAAVAQEBAAAAAAAAAAAAAAAAAAAAAf/EABQRAQAAAAAAAAAAAAAAAAAAAAD/2gAMAwEAAhEDEQA/AOS8BPXs+sOVL4U+PNjvb9HeWKE38a3K707C2K5heVJx5QyozeY8wrBT1+geip7EEtwZYvnPgsep1FXa63XxRvHbutuJWuQNIZJJ1+ohEkYiPosEUDvoFiB2cjuUHH34r5tS4rWsa+1ra0wv7fW2XtTQrJ/JFA7mR1UgkuVkIB/VHkR76xCzMDf895A/I+QTW5FgkSGWWOtYEPjNJB9jGISH9YqpABPvroEnodL+HBgf/9k=" alt="RivoAxis">
+    <div><div class="logo-name">GTM Planner</div><div class="logo-tag">by RivoAxis</div></div>
+  </a>
+  <div class="nav" id="nav-links"></div>
+  <div class="sidebar-bottom">
+    <a class="book-btn" href="https://cal.com/arbaaz-khan/revenue-engine-audit" target="_blank">&#128197; Book a Call</a>
   </div>
-  <div class="input-group">
-    <label class="input-label">Planning horizon (months)</label>
-    <input class="input-field" type="number" id="i_months" value="12" min="3" max="36">
-    <div class="input-hint">How far ahead to forecast</div>
-  </div>
-  <div class="input-group">
-    <label class="input-label">Target annual revenue ($)</label>
-    <input class="input-field" type="number" id="i_rev" value="2000000">
-    <div class="input-hint">The number you are trying to hit</div>
-  </div>
-  <div class="input-group">
-    <label class="input-label">Annual churn rate (%)</label>
-    <input class="input-field" type="number" id="i_churn" value="10" min="0" max="100" step="1">
-    <div class="input-hint">Expected % of contract value lost per year</div>
-  </div>
-  <div class="input-group">
-    <label class="input-label">Average deal size / ACV ($)</label>
-    <input class="input-field" type="number" id="i_acv" value="25000">
-    <div class="input-hint">Average annual contract value per customer</div>
-  </div>
-
-  <div class="input-divider"></div>
-
-  <button class="bench-toggle" id="benchToggle" onclick="toggleBench()">
-    Benchmark assumptions <span class="chevron">▼</span>
-  </button>
-  <div class="bench-section" id="benchSection">
-    <div style="font-size:11px;color:var(--ink-4);margin-bottom:10px;line-height:1.5">Industry defaults. Override if you have better data.</div>
-    <div class="bench-row"><span class="bench-label">Win rate (opp → close %)</span><input class="bench-input" id="b_wr" type="number" value="20" step="1"></div>
-    <div class="bench-row"><span class="bench-label">Meeting → Opp rate (%)</span><input class="bench-input" id="b_m2o" type="number" value="40" step="1"></div>
-    <div class="bench-row"><span class="bench-label">Lead → Meeting rate (%)</span><input class="bench-input" id="b_l2m" type="number" value="10" step="1"></div>
-    <div class="bench-row"><span class="bench-label">Pipeline coverage (x)</span><input class="bench-input" id="b_pipe" type="number" value="3" step="0.5"></div>
-    <div class="bench-row"><span class="bench-label">AE annual quota ($)</span><input class="bench-input" id="b_quota" type="number" value="500000"></div>
-    <div class="bench-row"><span class="bench-label">AE ramp time (months)</span><input class="bench-input" id="b_ramp" type="number" value="3" step="1"></div>
-    <div class="bench-row"><span class="bench-label">SDR : AE ratio</span><input class="bench-input" id="b_sdr_r" type="number" value="0.5" step="0.1"></div>
-    <div class="bench-row"><span class="bench-label">AE fully loaded cost ($)</span><input class="bench-input" id="b_ae_c" type="number" value="120000"></div>
-    <div class="bench-row"><span class="bench-label">SDR fully loaded cost ($)</span><input class="bench-input" id="b_sdr_c" type="number" value="70000"></div>
-    <div class="bench-row"><span class="bench-label">Overhead / tools (%)</span><input class="bench-input" id="b_oh" type="number" value="15" step="1"></div>
-    <div class="bench-row"><span class="bench-label">Recruiting cost per rep ($)</span><input class="bench-input" id="b_rec" type="number" value="5000"></div>
-    <div class="bench-row"><span class="bench-label">Gross margin (%)</span><input class="bench-input" id="b_gm" type="number" value="70" step="1"></div>
-  </div>
-</aside>
-
-<!-- ── MAIN CONTENT ── -->
-<main class="main">
-
-  <div class="tabs">
-    <button class="tab-btn active" onclick="switchTab('summary',this)">Summary</button>
-    <button class="tab-btn" onclick="switchTab('forecast',this)">Monthly forecast</button>
-    <button class="tab-btn" onclick="switchTab('charts',this)">Charts</button>
-    <button class="tab-btn" onclick="switchTab('scenarios',this)">Scenarios</button>
-    <button class="tab-btn" onclick="switchTab('sensitivity',this)">Sensitivity</button>
-  </div>
-
-  <!-- SUMMARY -->
-  <div class="panel active" id="panel-summary">
-    <div class="section-head">Revenue</div>
-    <div class="metrics-grid">
-      <div class="metric-card green"><div class="mc-label">Target annual revenue</div><div class="mc-value big" id="s_rev">—</div></div>
-      <div class="metric-card"><div class="mc-label">Monthly revenue required</div><div class="mc-value" id="s_rev_mo">—</div></div>
-      <div class="metric-card"><div class="mc-label">Deals needed — annual</div><div class="mc-value" id="s_deals">—</div></div>
-      <div class="metric-card"><div class="mc-label">Deals needed — monthly</div><div class="mc-value" id="s_deals_mo">—</div></div>
+</nav>
+<div class="main">
+  <div class="topbar">
+    <div class="inp-group">
+      <div class="inp-label">Annual Target Revenue</div>
+      <div class="inp-row"><span class="inp-pre">$</span><input class="inp-f" type="text" id="i-rev" value="1,200,000" oninput="handleNum(this)" onblur="fmtInput(this)"></div>
     </div>
-    <div class="section-head">Headcount</div>
-    <div class="metrics-grid">
-      <div class="metric-card blue"><div class="mc-label">AEs needed</div><div class="mc-value big" id="s_aes">—</div><div class="mc-sub" id="s_quota_sub">—</div></div>
-      <div class="metric-card blue"><div class="mc-label">SDRs needed</div><div class="mc-value big" id="s_sdrs">—</div></div>
-      <div class="metric-card"><div class="mc-label">Total headcount</div><div class="mc-value" id="s_hc">—</div></div>
-      <div class="metric-card"><div class="mc-label">Revenue per AE / quota</div><div class="mc-value" id="s_quota">—</div></div>
+    <div class="inp-group">
+      <div class="inp-label">Deal Size (ACV)</div>
+      <div class="inp-row"><span class="inp-pre">$</span><input class="inp-f" type="text" id="i-acv" value="25,000" oninput="handleNum(this)" onblur="fmtInput(this)"></div>
     </div>
-    <div class="section-head">Investment & burn</div>
-    <div class="metrics-grid">
-      <div class="metric-card red"><div class="mc-label">Total sales investment</div><div class="mc-value big" id="s_invest">—</div></div>
-      <div class="metric-card red"><div class="mc-label">Monthly burn rate</div><div class="mc-value" id="s_burn">—</div></div>
-      <div class="metric-card"><div class="mc-label">AE annual cost</div><div class="mc-value" id="s_ae_cost">—</div></div>
-      <div class="metric-card"><div class="mc-label">SDR annual cost</div><div class="mc-value" id="s_sdr_cost">—</div></div>
+    <div class="inp-group">
+      <div class="inp-label">GTM Budget</div>
+      <div class="inp-row"><span class="inp-pre">$</span><input class="inp-f" type="text" id="i-cash" value="500,000" oninput="handleNum(this)" onblur="fmtInput(this)"></div>
+      <div class="inp-sub">For SDRs, ads &amp; channels only</div>
     </div>
-    <div class="section-head">Unit economics</div>
-    <div class="metrics-grid">
-      <div class="metric-card"><div class="mc-label">Customer acquisition cost</div><div class="mc-value" id="s_cac">—</div></div>
-      <div class="metric-card green"><div class="mc-label">Lifetime value (LTV)</div><div class="mc-value" id="s_ltv">—</div></div>
-      <div class="metric-card"><div class="mc-label">LTV : CAC ratio</div><div class="mc-value" id="s_ltvcac">—</div></div>
-      <div class="metric-card"><div class="mc-label">Payback period</div><div class="mc-value" id="s_payback">—</div></div>
-    </div>
-    <div class="section-head">Pipeline & funnel</div>
-    <div class="metrics-grid metrics-5">
-      <div class="metric-card"><div class="mc-label">Pipeline required</div><div class="mc-value" id="s_pipe">—</div></div>
-      <div class="metric-card"><div class="mc-label">Opportunities — annual</div><div class="mc-value" id="s_opps">—</div></div>
-      <div class="metric-card"><div class="mc-label">Meetings — annual</div><div class="mc-value" id="s_mtgs">—</div></div>
-      <div class="metric-card"><div class="mc-label">Leads — annual</div><div class="mc-value" id="s_leads">—</div></div>
-      <div class="metric-card"><div class="mc-label">Leads — monthly</div><div class="mc-value" id="s_leads_mo">—</div></div>
-    </div>
-    <div class="section-head">Cash & runway</div>
-    <div class="metrics-grid">
-      <div class="metric-card"><div class="mc-label">Cash in bank</div><div class="mc-value" id="s_cash">—</div></div>
-      <div class="metric-card amber">
-        <div class="mc-label">Runway estimate</div>
-        <div class="mc-value" id="s_runway">—</div>
-        <div class="runway-track"><div class="runway-fill" id="s_runway_bar" style="width:0%"></div></div>
+    <div class="horizon-group">
+      <div class="inp-label">Planning Horizon</div>
+      <div class="horizon-controls">
+        <input type="range" class="horizon-slider" id="h-slider" min="6" max="36" step="3" value="12" oninput="onSlider()">
+        <span class="horizon-pill" id="h-pill">12 mo</span>
+        <input type="text" class="custom-inp" id="h-custom" placeholder="Custom" oninput="onCustomH()">
       </div>
-      <div class="metric-card"><div class="mc-label">Cash covers full plan?</div><div class="mc-value" id="s_covers" style="font-size:13px;margin-top:3px">—</div></div>
-      <div class="metric-card"><div class="mc-label">Cost-to-revenue ratio</div><div class="mc-value" id="s_c2r">—</div></div>
     </div>
-  </div>
-
-  <!-- FORECAST TABLE -->
-  <div class="panel" id="panel-forecast">
-    <div class="table-scroll">
-      <table id="forecast-table">
-        <thead>
-          <tr>
-            <th>Month</th><th>AEs</th><th>SDRs</th><th>New rev</th><th>Churn</th>
-            <th>Net rev</th><th>Cum rev</th><th>Target</th><th>Burn</th>
-            <th>Cum burn</th><th>Cash left</th><th>CAC</th><th>Runway</th><th>Status</th>
-          </tr>
-        </thead>
-        <tbody id="forecast-body"></tbody>
-      </table>
+    <div class="date-group">
+      <div class="date-today-label">Today</div>
+      <div class="date-chip" id="date-chip"></div>
     </div>
-  </div>
-
-  <!-- CHARTS -->
-  <div class="panel" id="panel-charts">
-    <div class="chart-grid" style="margin-bottom:16px">
-      <div class="chart-card">
-        <div class="chart-head">Monthly revenue vs target</div>
-        <div class="chart-legend">
-          <span class="legend-item"><span class="legend-dot" style="background:#1a4f8a"></span>New revenue</span>
-          <span class="legend-item"><span class="legend-dot" style="background:#1a6b4a"></span>Net revenue</span>
-          <span class="legend-item"><span class="legend-item" style="font-size:11px;color:#888">- - Target</span></span>
+    <div class="topbar-right">
+      <div class="preset-wrap">
+        <div class="inp-label">Quick Preset</div>
+        <div class="preset-btns">
+          <button class="preset-btn" onclick="applyPreset('conservative',this)">Conservative</button>
+          <button class="preset-btn ap" onclick="applyPreset('base',this)">Base</button>
+          <button class="preset-btn" onclick="applyPreset('aggressive',this)">Aggressive</button>
         </div>
-        <div style="position:relative;height:200px"><canvas id="chart1" role="img" aria-label="Monthly revenue vs target"></canvas></div>
       </div>
-      <div class="chart-card">
-        <div class="chart-head">Revenue vs burn by month</div>
-        <div class="chart-legend">
-          <span class="legend-item"><span class="legend-dot" style="background:#1a6b4a"></span>Net revenue</span>
-          <span class="legend-item"><span class="legend-dot" style="background:#c0392b"></span>Total burn</span>
-        </div>
-        <div style="position:relative;height:200px"><canvas id="chart2" role="img" aria-label="Revenue vs burn"></canvas></div>
+      <div class="dark-toggle" onclick="toggleDark()">
+        <div class="toggle-track"><div class="toggle-thumb"></div></div>
+        <span class="toggle-label">Dark</span>
       </div>
-    </div>
-    <div class="chart-grid">
-      <div class="chart-card">
-        <div class="chart-head">Cash runway over time</div>
-        <div class="chart-legend">
-          <span class="legend-item"><span class="legend-dot" style="background:#1a4f8a"></span>Cash remaining</span>
-          <span class="legend-item"><span class="legend-dot" style="background:#1a6b4a"></span>Cumulative revenue</span>
-          <span class="legend-item"><span class="legend-dot" style="background:#c0392b"></span>Cumulative burn</span>
-        </div>
-        <div style="position:relative;height:200px"><canvas id="chart3" role="img" aria-label="Cash runway"></canvas></div>
-      </div>
-      <div class="chart-card">
-        <div class="chart-head">Headcount build</div>
-        <div class="chart-legend">
-          <span class="legend-item"><span class="legend-dot" style="background:#1a4f8a"></span>AEs ramped</span>
-          <span class="legend-item"><span class="legend-dot" style="background:#a8c4e0"></span>AEs ramping</span>
-          <span class="legend-item"><span class="legend-dot" style="background:#1a6b4a"></span>SDRs</span>
-        </div>
-        <div style="position:relative;height:200px"><canvas id="chart4" role="img" aria-label="Headcount build"></canvas></div>
-      </div>
+      <button class="adv-btn" onclick="toggleAdv()"><span class="adv-arrow" id="adv-arr">&#9654;</span> Advanced</button>
     </div>
   </div>
-
-  <!-- SCENARIOS -->
-  <div class="panel" id="panel-scenarios">
-    <div style="font-size:13px;color:var(--ink-3);margin-bottom:1.5rem;line-height:1.6">
-      Three outcomes from your same 5 inputs. Downside applies conservative multipliers; upside applies optimistic ones. Use this to set your hiring and cash reserve strategy.
-    </div>
-    <div class="sc-grid" id="sc-grid"></div>
-    <div style="font-size:11px;color:var(--ink-4);margin-top:1rem;line-height:1.6">
-      Multipliers — Downside: win rate ×0.75, ACV ×0.80, churn ×1.30 &nbsp;·&nbsp; Upside: win rate ×1.35, ACV ×1.15, churn ×0.70
+  <div class="recalc-bar" id="rcbar"></div>
+  <div class="adv-panel" id="adv-panel">
+    <div class="adv-panel-label">Advanced Assumptions</div>
+    <div class="adv-panel-sub">Adjust to test scenarios and see the impact on pipeline, SDRs, and runway</div>
+    <div class="adv-fields">
+      <div class="adv-group"><div class="inp-label">Win Rate %</div><div class="inp-row"><input class="inp-f" type="number" id="a-win" value="22" oninput="clrP();calc()"><span class="inp-pre">%</span></div></div>
+      <div class="adv-group"><div class="inp-label">Mtg to Opp %</div><div class="inp-row"><input class="inp-f" type="number" id="a-m2o" value="38" oninput="clrP();calc()"><span class="inp-pre">%</span></div></div>
+      <div class="adv-group"><div class="inp-label">Lead to Mtg %</div><div class="inp-row"><input class="inp-f" type="number" id="a-l2m" value="5" oninput="clrP();calc()"><span class="inp-pre">%</span></div></div>
+      <div class="adv-group"><div class="inp-label">Mtgs/SDR/mo</div><div class="inp-row"><input class="inp-f" type="number" id="a-mps" value="15" oninput="clrP();calc()"></div></div>
+      <div class="adv-group"><div class="inp-label">SDR Salary/mo</div><div class="inp-row"><span class="inp-pre">$</span><input class="inp-f" type="number" id="a-sal" value="1000" oninput="clrP();calc()"></div></div>
+      <div class="adv-group"><div class="inp-label">SDR Tools/mo</div><div class="inp-row"><span class="inp-pre">$</span><input class="inp-f" type="number" id="a-tls" value="200" oninput="clrP();calc()"></div></div>
+      <div class="adv-group"><div class="inp-label">Overhead/mo</div><div class="inp-row"><span class="inp-pre">$</span><input class="inp-f" type="number" id="a-ovh" value="300" oninput="clrP();calc()"></div></div>
+      <div class="adv-group"><div class="inp-label">Ramp Months</div><div class="inp-row"><input class="inp-f" type="number" id="a-rmp" value="3" oninput="clrP();calc()"></div></div>
+      <div class="adv-group"><div class="inp-label">Pipeline Cover</div><div class="inp-row"><input class="inp-f" type="number" id="a-cov" value="3" oninput="clrP();calc()"></div></div>
     </div>
   </div>
-
-  <!-- SENSITIVITY -->
-  <div class="panel" id="panel-sensitivity">
-    <div style="font-size:13px;color:var(--ink-3);margin-bottom:1.5rem;line-height:1.6">
-      Stress-test your plan across combinations of deal size and win rate. The dark cell is your current base case.
+  <div class="content">
+    <div class="err-box" id="err-box">&#9888; ACV and Win Rate cannot be zero.</div>
+    <div class="tab-pane active" id="tab-summary">
+      <div class="page-hd"><div class="page-title">Command Center</div><div class="page-sub">Your GTM plan at a glance — risks flagged, actions prioritized</div></div>
+      <div id="verdict-box"></div>
+      <div class="state-hd">Current State</div>
+      <div class="cards-row" id="s-cards"></div>
+      <div class="state-hd" id="proj-hd">Projected State</div>
+      <div class="proj-box"><div class="proj-grid" id="proj-grid"></div></div>
+      <div class="flags" id="s-flags"></div>
+      <div id="s-realloc"></div>
     </div>
-    <div class="sens-title">AEs needed to hit revenue target</div>
-    <div class="table-scroll" style="margin-bottom:2rem"><table class="sens-table" id="sens1"></table></div>
-    <div class="sens-title">Total sales investment ($)</div>
-    <div class="table-scroll" style="margin-bottom:2rem"><table class="sens-table" id="sens2"></table></div>
-    <div class="sens-title">Estimated runway (months) at each AE count</div>
-    <div class="table-scroll"><table class="sens-table" id="sens3"></table></div>
+    <div class="tab-pane" id="tab-revenue">
+      <div class="page-hd"><div class="page-title">Revenue Plan</div><div class="page-sub">Annual target broken into monthly milestones and deal volumes</div></div>
+      <div class="cards-row" id="r-cards"></div>
+      <div class="chart-card"><div class="chart-title">Cumulative Revenue vs Target Pace</div><div class="chart-wrap"><canvas id="rev-chart"></canvas></div></div>
+      <div class="flags" id="r-flags"></div>
+    </div>
+    <div class="tab-pane" id="tab-funnel">
+      <div class="page-hd"><div class="page-title">Funnel, Lead Mix &amp; Pipeline</div><div class="page-sub">From raw leads to closed revenue — all sources in one view</div></div>
+      <div class="section-hd">Conversion Funnel</div>
+      <div class="cards-row" id="fn-cards"></div>
+      <div class="chart-card"><div class="chart-title">Funnel Stages — Monthly Volume</div><div id="fnl-bars"></div></div>
+      <div class="section-hd">Lead Mix</div>
+      <div class="cards-row" id="l-cards"></div>
+      <div class="two-col">
+        <div class="chart-card"><div class="chart-title">All Lead Sources</div><div class="chart-wrap"><canvas id="donut-chart"></canvas></div></div>
+        <div class="chart-card"><div class="chart-title">Volume by Channel</div><div id="ch-bars" style="margin-top:4px"></div></div>
+      </div>
+      <div class="section-hd">Pipeline &amp; Revenue</div>
+      <div class="cards-row" id="p-cards"></div>
+      <div class="chart-card"><div class="chart-title">Pipeline by Channel — Monthly ($)</div><div class="chart-wrap"><canvas id="pipe-chart"></canvas></div></div>
+      <div class="flags" id="fn-flags"></div>
+    </div>
+    <div class="tab-pane" id="tab-sdr">
+      <div class="page-hd"><div class="page-title">SDR Productivity</div><div class="page-sub">Revenue-per-SDR model — headcount derived from revenue target</div></div>
+      <div id="sdr-anchor-box"></div>
+      <div class="cards-row" id="sd-cards"></div>
+      <div class="chart-card"><div class="chart-title">Revenue &amp; Pipeline per SDR / Year</div><div class="chart-wrap"><canvas id="sdr-chart"></canvas></div></div>
+      <div class="flags" id="sd-flags"></div>
+    </div>
+    <div class="tab-pane" id="tab-budget">
+      <div class="page-hd"><div class="page-title">Budget &amp; Runway</div><div class="page-sub">Capital feasibility, recommended allocation and cash flow projection</div></div>
+      <div id="feasibility-box"></div>
+      <div class="cards-row" id="b-cards"></div>
+      <div class="section-hd">Recommended Allocation</div>
+      <div class="alloc-note">&#128073; Suggested monthly spend per channel based on your plan — adjust to fit your priorities.</div>
+      <div class="alloc-grid" id="alloc-grid"></div>
+      <div class="chart-card"><div class="chart-title">Cash Flow Over Time — 3 Scenarios</div><div class="chart-wrap"><canvas id="rwy-chart"></canvas></div></div>
+      <div class="flags" id="b-flags"></div>
+    </div>
+    <div class="tab-pane" id="tab-efficiency">
+      <div class="page-hd"><div class="page-title">Channel ROI</div><div class="page-sub">CAC, return per dollar and reallocation recommendations</div></div>
+      <div class="cards-row" id="e-cards"></div>
+      <div class="section-hd">Recommended Reallocation Moves</div>
+      <div id="realloc-cards"></div>
+      <div class="chart-card"><div class="chart-title">Revenue per $1 Spent — by Channel</div><div class="chart-wrap"><canvas id="eff-chart"></canvas></div></div>
+      <div class="chart-card" style="margin-top:0"><div class="chart-title">Channel Efficiency Table</div><table class="tbl" id="eff-tbl"></table></div>
+      <div class="section-hd">Edit Inbound Channels</div>
+      <div class="ch-total-wrap" id="ch-total-wrap"></div>
+      <div class="ch-scroll-wrap"><div class="ch-editor"><div class="ch-editor-head"><span>Channel</span><span>CPL ($)</span><span>Spend %</span><span>Color</span><span></span></div><div id="ch-editor-rows"></div></div></div>
+      <button class="ch-add-btn" onclick="addChannel()">&#43; Add Custom Channel</button>
+      <div class="flags" id="e-flags"></div>
+    </div>
+    <div class="tab-pane" id="tab-hiring">
+      <div class="page-hd"><div class="page-title">Hiring Plan</div><div class="page-sub">SDR hiring schedule, ramp curve and monthly pipeline build-up</div></div>
+      <div class="sdr-inp-wrap">
+        <div class="sdr-inp-title">SDR Headcount</div>
+        <div class="sdr-inp-row">
+          <div class="sdr-suggestion">Recommended: <strong id="sdr-rec">—</strong> SDRs</div>
+          <div style="display:flex;align-items:center;gap:8px">
+            <span style="font-size:13px;color:var(--muted)">Your plan:</span>
+            <input type="number" class="sdr-inp" id="founder-sdrs" value="2" min="1" max="20" oninput="updateHiring()">
+            <span class="sdr-status" id="sdr-status"></span>
+          </div>
+        </div>
+      </div>
+      <div class="hire-schedule">
+        <div class="hire-title">Hiring Schedule</div>
+        <div class="hire-sub">Auto-suggested based on GTM budget — override any month below.</div>
+        <div class="hire-grid" id="hire-grid"></div>
+        <div class="hire-note" id="hire-note"></div>
+      </div>
+      <div class="cards-row" id="h-cards"></div>
+      <div class="two-col">
+        <div class="chart-card"><div class="chart-title">Effective SDR Capacity vs Full Capacity</div><div class="chart-wrap"><canvas id="hire-cap-chart"></canvas></div></div>
+        <div class="chart-card"><div class="chart-title">Monthly Pipeline as SDRs Ramp</div><div class="chart-wrap"><canvas id="hire-pipe-chart"></canvas></div></div>
+      </div>
+      <div class="chart-card"><div class="chart-title">Hiring Ramp — Month by Month</div><table class="tbl" id="hire-tbl"></table></div>
+      <div class="flags" id="h-flags"></div>
+    </div>
+    <div class="tab-pane" id="tab-expense">
+      <div class="page-hd"><div class="page-title">GTM Expense</div><div class="page-sub">Monthly cost breakdown, unit economics and burn analysis</div></div>
+      <div class="cards-row" id="exp-cards"></div>
+      <div class="two-col">
+        <div class="chart-card"><div class="chart-title">Monthly Spend by Category</div><div class="chart-wrap"><canvas id="exp-stack-chart"></canvas></div></div>
+        <div class="chart-card"><div class="chart-title">Spend Distribution This Month</div><div class="chart-wrap"><canvas id="exp-donut-chart"></canvas></div></div>
+      </div>
+      <div class="chart-card"><div class="chart-title">Cost per Lead Over Time</div><div class="chart-wrap"><canvas id="exp-cpl-chart"></canvas></div></div>
+      <div class="chart-card" style="margin-top:0"><div class="chart-title">Monthly GTM Expense Breakdown</div><table class="tbl" id="exp-tbl"></table></div>
+      <div class="flags" id="exp-flags"></div>
+    </div>
+    <div class="tab-pane" id="tab-tools">
+      <div class="page-hd"><div class="page-title">GTM Tool Stack</div><div class="page-sub">Recommended tools ranked by priority based on your plan</div></div>
+      <div id="tools-list"></div>
+    </div>
+    <div class="tab-pane" id="tab-insights">
+      <div class="page-hd"><div class="page-title">RivoAxis Intelligence</div><div class="page-sub">Every risk and optimization across your GTM plan</div></div>
+      <div class="flags" id="all-flags"></div>
+    </div>
   </div>
-
-</main>
 </div>
-
-<footer class="site-footer">Revenue Growth Planner · All calculations use industry benchmark assumptions · For strategic planning purposes only</footer>
-
+</div>
 <script>
-const BENCH = () => ({
-  wr:    (parseFloat(document.getElementById('b_wr').value)||20)/100,
-  m2o:   (parseFloat(document.getElementById('b_m2o').value)||40)/100,
-  l2m:   (parseFloat(document.getElementById('b_l2m').value)||10)/100,
-  pipe:   parseFloat(document.getElementById('b_pipe').value)||3,
-  quota:  parseFloat(document.getElementById('b_quota').value)||500000,
-  ramp:   parseFloat(document.getElementById('b_ramp').value)||3,
-  sdrR:   parseFloat(document.getElementById('b_sdr_r').value)||0.5,
-  aeCost: parseFloat(document.getElementById('b_ae_c').value)||120000,
-  sdrCost:parseFloat(document.getElementById('b_sdr_c').value)||70000,
-  oh:    (parseFloat(document.getElementById('b_oh').value)||15)/100,
-  rec:    parseFloat(document.getElementById('b_rec').value)||5000,
-  gm:    (parseFloat(document.getElementById('b_gm').value)||70)/100,
-  maxH: 2, hireStart: 1
-});
+// NAV
+var TABS=[
+  {id:'summary',label:'Summary',d:'M1,1h6v6H1z M9,1h6v6H9z M1,9h6v6H1z M9,9h6v6H9z'},
+  {id:'revenue',label:'Revenue Plan',d:'M1,12 L5,7 L9,9 L15,3'},
+  {id:'funnel',label:'Funnel & Pipeline',d:'M2,3h12l-4,5v4l-4,-2V8z'},
+  {id:'sdr',label:'SDR',d:'M8,2a3,3,0,1,1,0,6 M2,14a6,6,0,0,1,12,0'},
+  {id:'budget',label:'Budget & Runway',d:'M1,4h14v10H1z M8,7a2,2,0,1,1,0,4'},
+  {id:'efficiency',label:'Channel ROI',d:'M8,2a6,6,0,1,1,0,12 M8,5v3l2,2'},
+  {id:'hiring',label:'Hiring Plan',d:'M3,12l4,-4 M8,4l4,4 M8,4v8'},
+  {id:'expense',label:'GTM Expense',d:'M1,13h14 M4,13V8l4,-5 4,5v5 M6,13v-4h4v4'},
+  {id:'tools',label:'GTM Tools',d:'M13,2l-4,4-2-1-4,4,1,2,4-4,2,1,4-4z M3,10l3,3'},
+  {id:'insights',label:'RivoAxis Intelligence',d:'M8,2a6,6,0,1,1,0,12 M8,7v4 M8,5v.5'}
+];
+(function(){
+  var nav=document.getElementById('nav-links');
+  TABS.forEach(function(t,i){
+    var d=document.createElement('div');
+    d.className='nav-item'+(i===0?' active':'');
+    d.setAttribute('data-tab',t.id);
+    d.onclick=function(){goTab(t.id)};
+    d.innerHTML='<svg class="nav-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="'+t.d+'"/></svg>'+t.label+(t.id==='summary'?' <span class="nav-badge" id="nb-s" style="display:none">0</span>':'');
+    nav.appendChild(d);
+  });
+})();
 
-let charts = {};
+// DATE
+(function(){
+  var now=new Date();
+  var M=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  document.getElementById('date-chip').textContent=M[now.getMonth()]+' '+now.getDate()+', '+now.getFullYear();
+})();
 
-const fmt$ = v => {
-  if(v>=1e6) return '$'+(v/1e6).toFixed(1)+'M';
-  if(v>=1e3) return '$'+Math.round(v/1000)+'K';
-  return '$'+Math.round(v).toLocaleString();
-};
-const fmtN  = v => Math.ceil(v).toLocaleString();
-const fmtX  = v => (isFinite(v)?v.toFixed(1):'—')+'x';
-const fmtMo = v => (isFinite(v)?v.toFixed(1):'—')+' mo';
-const fmtPct= v => (v*100).toFixed(1)+'%';
-const inp   = id => parseFloat(document.getElementById(id).value)||0;
-const set   = (id,v) => { const el=document.getElementById(id); if(el) el.textContent=v; };
+// STATE
+var CH={};
+var S={};
+var HZ=12;
+var channels=[
+  {id:'google',name:'Google PPC',cpl:70,pct:35,color:'#4285f4'},
+  {id:'linkedin',name:'LinkedIn',cpl:110,pct:25,color:'#2196f3'},
+  {id:'organic',name:'Organic/SEO',cpl:30,pct:20,color:'#00b97a'},
+  {id:'referral',name:'Referral',cpl:20,pct:15,color:'#f5a623'},
+  {id:'facebook',name:'Facebook',cpl:40,pct:5,color:'#e91e8c'}
+];
 
-function calcModel(cash, months, rev, churnAnn, acv, mult) {
-  const B = BENCH();
-  const wr  = B.wr  * (mult?.wr  ||1);
-  const eAcv= acv   * (mult?.acv ||1);
-  const eCh = churnAnn * (mult?.ch ||1);
-  const chMo= eCh/12;
-
-  const dealsAnn  = Math.ceil(rev/eAcv);
-  const dealsMo   = Math.ceil(rev/eAcv/12);
-  const aes       = Math.ceil(dealsAnn/(B.quota/eAcv));
-  const sdrs      = Math.ceil(aes*B.sdrR);
-  const aeTot     = aes*B.aeCost;
-  const sdrTot    = sdrs*B.sdrCost;
-  const ohTot     = (aeTot+sdrTot)*B.oh;
-  const recTot    = (aes+sdrs)*B.rec;
-  const invest    = aeTot+sdrTot+ohTot+recTot;
-  const burnMoFull= (aeTot+sdrTot+ohTot)/12;
-  const cac       = dealsAnn>0 ? invest/dealsAnn : 0;
-  const ltv       = eCh>0 ? eAcv*B.gm/eCh : 0;
-  const ltvcac    = cac>0 ? ltv/cac : 0;
-  const payback   = (eAcv*B.gm/12)>0 ? cac/(eAcv*B.gm/12) : 0;
-  const opps      = Math.ceil(dealsAnn/Math.max(0.001,wr));
-  const mtgs      = Math.ceil(opps/Math.max(0.001,B.m2o));
-  const leads     = Math.ceil(mtgs/Math.max(0.001,B.l2m));
-  const runway    = burnMoFull>0 ? cash/burnMoFull : 999;
-  const c2r       = rev>0 ? invest/rev : 0;
-  const covers    = cash >= burnMoFull*months;
-
-  let cumRev=0, cumBurn=0;
-  const moData = [];
-  for(let m=1;m<=months;m++){
-    const aeHired = m>=B.hireStart ? Math.min(aes,(m-B.hireStart+1)*B.maxH) : 0;
-    const aeRampOff = Math.max(0,(m-B.hireStart+1-B.ramp)*B.maxH);
-    const aeActive  = Math.min(aeHired,Math.max(0,aeRampOff));
-    const aeRamp    = Math.max(0,aeHired-aeActive);
-    const sdrAct    = Math.ceil(aeHired*B.sdrR);
-    const cap       = aeActive*B.quota/12 + aeRamp*B.quota/12*0.4;
-    const newRev    = Math.min(cap, rev/12);
-    const churnRev  = m===1 ? 0 : -(cumRev*chMo);
-    const netRev    = newRev+churnRev;
-    cumRev          = Math.max(0,cumRev+netRev);
-    const aeCostMo  = aeHired*B.aeCost/12;
-    const sdrCostMo = sdrAct*B.sdrCost/12;
-    const ohMo      = (aeCostMo+sdrCostMo)*B.oh;
-    const prevHC    = m===1 ? 0 : (moData[m-2].aeHired+moData[m-2].sdrAct);
-    const newHires  = Math.max(0,(aeHired+sdrAct)-prevHC);
-    const recMo     = newHires*B.rec;
-    const burnMo    = aeCostMo+sdrCostMo+ohMo+recMo;
-    cumBurn        += burnMo;
-    const cashRem   = cash-cumBurn;
-    const cacMo     = (newRev/eAcv)>0 ? burnMo/(newRev/eAcv) : 0;
-    moData.push({m,aeHired,aeActive,aeRamp,sdrAct,newRev,churnRev,netRev,cumRev,
-      aeCostMo,sdrCostMo,ohMo,recMo,burnMo,cumBurn,cashRem,cacMo,
-      runway:burnMo>0?cashRem/burnMo:999,breakeven:netRev>=burnMo,
-      target:rev/12,opps:Math.ceil(rev/12/eAcv/Math.max(0.001,wr))});
+// HELPERS
+function gi(id){return document.getElementById(id)}
+function nv(id){return parseFloat(gi(id).value)||0}
+function getRaw(id){return parseFloat(String(gi(id).value).replace(/,/g,''))||0}
+function fm(v){if(Math.abs(v)>=1e6)return'$'+(v/1e6).toFixed(1)+'M';if(Math.abs(v)>=1e3)return'$'+(v/1e3).toFixed(0)+'K';return'$'+Math.round(v).toLocaleString()}
+function fn(v){if(v>=1e6)return(v/1e6).toFixed(1)+'M';if(v>=1e3)return(v/1e3).toFixed(0)+'K';return Math.round(v).toLocaleString()}
+function mL(n){
+  var now=new Date();
+  var M=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  var out=[];
+  for(var i=1;i<=n;i++){
+    var d=new Date(now.getFullYear(),now.getMonth()+i,1);
+    out.push(M[d.getMonth()]+" '"+String(d.getFullYear()).slice(2));
   }
-  return {dealsAnn,dealsMo,aes,sdrs,aeTot,sdrTot,ohTot,recTot,invest,burnMoFull,
-    cac,ltv,ltvcac,payback,opps,mtgs,leads,pipe:rev*B.pipe,runway,c2r,covers,moData,
-    wr,eAcv,eCh};
+  return out;
 }
 
-function renderSummary(d,cash,months,rev) {
-  set('s_rev', fmt$(rev));
-  set('s_rev_mo', fmt$(rev/12));
-  set('s_deals', fmtN(d.dealsAnn));
-  set('s_deals_mo', fmtN(d.dealsMo));
-  set('s_aes', fmtN(d.aes));
-  set('s_quota_sub', 'quota ' + fmt$(BENCH().quota) + '/yr');
-  set('s_sdrs', fmtN(d.sdrs));
-  set('s_hc', fmtN(d.aes+d.sdrs));
-  set('s_quota', fmt$(BENCH().quota));
-  set('s_invest', fmt$(d.invest));
-  set('s_burn', fmt$(d.burnMoFull)+'/mo');
-  set('s_ae_cost', fmt$(d.aeTot));
-  set('s_sdr_cost', fmt$(d.sdrTot));
-  set('s_cac', fmt$(d.cac));
-  set('s_ltv', fmt$(d.ltv));
-  set('s_ltvcac', fmtX(d.ltvcac));
-  set('s_payback', fmtMo(d.payback));
-  set('s_pipe', fmt$(d.pipe));
-  set('s_opps', fmtN(d.opps));
-  set('s_mtgs', fmtN(d.mtgs));
-  set('s_leads', fmtN(d.leads));
-  set('s_leads_mo', fmtN(Math.ceil(d.leads/12)));
-  set('s_cash', fmt$(cash));
-  const rPct = Math.min(100, Math.round(d.runway/Math.max(months,24)*100));
-  set('s_runway', fmtMo(d.runway));
-  const rb = document.getElementById('s_runway_bar');
-  if(rb){ rb.style.width=rPct+'%'; rb.className='runway-fill'+(d.runway<6?' danger':d.runway<12?' warn':''); }
-  const co = document.getElementById('s_covers');
-  if(co){ co.textContent = d.covers ? '✓ Yes — sufficient' : '⚠ Review — may be tight'; co.style.color = d.covers?'var(--green)':'var(--red)'; }
-  set('s_c2r', fmtPct(d.c2r));
+// UI
+function toggleSidebar(){gi('sidebar').classList.toggle('open');gi('overlay').classList.toggle('open')}
+function toggleDark(){document.body.classList.toggle('dark-mode')}
+function toggleAdv(){var p=gi('adv-panel'),a=gi('adv-arr');var o=p.classList.contains('open');p.classList.toggle('open',!o);a.classList.toggle('open',!o)}
+function clrP(){document.querySelectorAll('.preset-btn').forEach(function(b){b.classList.remove('ap')})}
+function goTab(id){
+  document.querySelectorAll('.tab-pane').forEach(function(t){t.classList.remove('active')});
+  document.querySelectorAll('.nav-item').forEach(function(n){n.classList.remove('active')});
+  gi('tab-'+id).classList.add('active');
+  document.querySelectorAll('.nav-item').forEach(function(n){if(n.getAttribute('data-tab')===id)n.classList.add('active')});
+  if(window.innerWidth<=700){gi('sidebar').classList.remove('open');gi('overlay').classList.remove('open')}
 }
-
-function renderForecast(moData) {
-  const body = document.getElementById('forecast-body');
-  body.innerHTML = moData.map(r=>`<tr>
-    <td>M${r.m}</td>
-    <td>${r.aeHired}</td>
-    <td>${r.sdrAct}</td>
-    <td class="td-green">${fmt$(r.newRev)}</td>
-    <td class="${r.churnRev<0?'td-red':''}">${r.churnRev<0?'('+fmt$(Math.abs(r.churnRev))+')':'—'}</td>
-    <td class="td-green">${fmt$(r.netRev)}</td>
-    <td class="td-green">${fmt$(r.cumRev)}</td>
-    <td>${fmt$(r.target)}</td>
-    <td class="td-red">${fmt$(r.burnMo)}</td>
-    <td class="td-red">${fmt$(r.cumBurn)}</td>
-    <td class="${r.cashRem<0?'td-red':'td-green'}">${fmt$(r.cashRem)}</td>
-    <td>${fmt$(r.cacMo)}</td>
-    <td>${r.runway>99?'99+':r.runway.toFixed(1)}</td>
-    <td><span class="badge ${r.breakeven?'badge-green':'badge-red'}">${r.breakeven?'Break-even':'Burning'}</span></td>
-  </tr>`).join('');
+function onSlider(){HZ=parseInt(gi('h-slider').value)||12;gi('h-pill').textContent=HZ+' mo';gi('h-custom').value='';calc()}
+function onCustomH(){var v=parseInt(gi('h-custom').value);if(v>=1&&v<=60){HZ=v;gi('h-pill').textContent=HZ+' mo';gi('h-slider').value=Math.min(Math.max(v,6),36);}calc()}
+function applyPreset(p,btn){
+  clrP();if(btn)btn.classList.add('ap');
+  var pr={conservative:{win:18,m2o:30,l2m:3},base:{win:22,m2o:38,l2m:5},aggressive:{win:28,m2o:50,l2m:8}};
+  var r=pr[p];gi('a-win').value=r.win;gi('a-m2o').value=r.m2o;gi('a-l2m').value=r.l2m;calc();
 }
+function handleNum(el){el.value=el.value.replace(/,/g,'').replace(/[^0-9.]/g,'');calc()}
+function fmtInput(el){var r=parseFloat(el.value.replace(/,/g,''));if(!isNaN(r))el.value=r.toLocaleString('en-US')}
 
-function renderCharts(moData) {
-  const labels = moData.map(r=>'M'+r.m);
-  const destroy = id => { if(charts[id]){ charts[id].destroy(); delete charts[id]; } };
-  const tickFont = { size: 10, family: "'DM Mono', monospace" };
-  const mkFmt$ = v => fmt$(v);
-
-  destroy('c1'); destroy('c2'); destroy('c3'); destroy('c4');
-
-  charts.c1 = new Chart(document.getElementById('chart1'),{
-    type:'bar', data:{labels, datasets:[
-      {type:'bar',label:'New revenue',data:moData.map(r=>Math.round(r.newRev)),backgroundColor:'#1a4f8a',borderRadius:3},
-      {type:'bar',label:'Net revenue',data:moData.map(r=>Math.round(r.netRev)),backgroundColor:'#1a6b4a',borderRadius:3},
-      {type:'line',label:'Target',data:moData.map(r=>Math.round(r.target)),borderColor:'#b7791f',borderDash:[5,4],borderWidth:2,pointRadius:0,fill:false,tension:0}
-    ]}, options:{responsive:true,maintainAspectRatio:false,
-      plugins:{legend:{display:false}},
-      scales:{x:{ticks:{autoSkip:true,maxRotation:0,font:tickFont}},
-              y:{ticks:{callback:v=>fmt$(v),font:tickFont}}}}
-  });
-
-  charts.c2 = new Chart(document.getElementById('chart2'),{
-    type:'bar', data:{labels, datasets:[
-      {label:'Net revenue',data:moData.map(r=>Math.round(r.netRev)),backgroundColor:'#1a6b4a',borderRadius:3},
-      {label:'Total burn',data:moData.map(r=>Math.round(r.burnMo)),backgroundColor:'#c0392b',borderRadius:3}
-    ]}, options:{responsive:true,maintainAspectRatio:false,
-      plugins:{legend:{display:false}},
-      scales:{x:{ticks:{autoSkip:true,maxRotation:0,font:tickFont}},
-              y:{ticks:{callback:v=>fmt$(v),font:tickFont}}}}
-  });
-
-  charts.c3 = new Chart(document.getElementById('chart3'),{
-    type:'line', data:{labels, datasets:[
-      {label:'Cash',data:moData.map(r=>Math.round(r.cashRem)),borderColor:'#1a4f8a',borderWidth:2,pointRadius:2,fill:false,tension:0.3},
-      {label:'Cum rev',data:moData.map(r=>Math.round(r.cumRev)),borderColor:'#1a6b4a',borderWidth:2,pointRadius:2,fill:false,tension:0.3},
-      {label:'Cum burn',data:moData.map(r=>Math.round(r.cumBurn)),borderColor:'#c0392b',borderDash:[4,3],borderWidth:2,pointRadius:0,fill:false,tension:0.3}
-    ]}, options:{responsive:true,maintainAspectRatio:false,
-      plugins:{legend:{display:false}},
-      scales:{x:{ticks:{autoSkip:true,maxRotation:0,font:tickFont}},
-              y:{ticks:{callback:v=>fmt$(v),font:tickFont}}}}
-  });
-
-  charts.c4 = new Chart(document.getElementById('chart4'),{
-    type:'bar', data:{labels, datasets:[
-      {label:'AEs ramped',data:moData.map(r=>r.aeActive),backgroundColor:'#1a4f8a',borderRadius:2},
-      {label:'AEs ramping',data:moData.map(r=>r.aeRamp),backgroundColor:'#a8c4e0',borderRadius:2},
-      {label:'SDRs',data:moData.map(r=>r.sdrAct),backgroundColor:'#1a6b4a',borderRadius:2}
-    ]}, options:{responsive:true,maintainAspectRatio:false,
-      plugins:{legend:{display:false}},
-      scales:{x:{stacked:true,ticks:{autoSkip:true,maxRotation:0,font:tickFont}},
-              y:{stacked:true,ticks:{stepSize:1,font:tickFont}}}}
+// CHANNEL EDITOR — no cursor jump
+function renderChEd(){
+  var rows=gi('ch-editor-rows');if(!rows)return;
+  var total=channels.reduce(function(s,c){return s+c.pct},0);
+  var over=Math.abs(total-100)>1;
+  var tw=gi('ch-total-wrap');
+  if(tw)tw.innerHTML='<div class="ch-total'+(over?' over':'')+'">Total spend: '+total+'% '+(over?'⚠️':'✅')+'</div>'+(over?'<button class="normalize-btn" onclick="normCh()">Normalize to 100%</button>':'');
+  rows.innerHTML=channels.map(function(c,i){
+    return'<div class="ch-row">'+
+      '<div class="ch-name-wrap"><span class="ch-dot" style="background:'+c.color+'"></span><input class="ch-inp" data-i="'+i+'" data-f="name" value="'+c.name+'" style="flex:1"></div>'+
+      '<input class="ch-inp" type="number" data-i="'+i+'" data-f="cpl" value="'+c.cpl+'">'+
+      '<input class="ch-inp" type="number" data-i="'+i+'" data-f="pct" value="'+c.pct+'">'+
+      '<input class="ch-inp" type="color" data-i="'+i+'" data-f="color" value="'+c.color+'" style="padding:2px;height:28px;cursor:pointer">'+
+      '<button class="ch-remove" onclick="rmCh('+i+')">&#215;</button>'+
+    '</div>';
+  }).join('');
+  rows.querySelectorAll('.ch-inp[data-i]').forEach(function(inp){
+    var idx=parseInt(inp.getAttribute('data-i'));
+    var f=inp.getAttribute('data-f');
+    if(f==='name'){
+      inp.addEventListener('input',function(){channels[idx].name=this.value});
+      inp.addEventListener('blur',function(){calc()});
+    } else if(f==='color'){
+      inp.addEventListener('change',function(){channels[idx].color=this.value;renderChEd();calc()});
+    } else if(f==='cpl'){
+      inp.addEventListener('input',function(){channels[idx].cpl=parseFloat(this.value)||0});
+      inp.addEventListener('blur',function(){calc()});
+    } else if(f==='pct'){
+      inp.addEventListener('input',function(){channels[idx].pct=parseFloat(this.value)||0});
+      inp.addEventListener('blur',function(){renderChEd();calc()});
+    }
   });
 }
+function normCh(){var t=channels.reduce(function(s,c){return s+c.pct},0)||1;channels.forEach(function(c){c.pct=Math.round(c.pct/t*100)});renderChEd();calc()}
+function rmCh(i){channels.splice(i,1);renderChEd();calc()}
+function addChannel(){channels.push({id:'ch'+Date.now(),name:'New Channel',cpl:50,pct:0,color:'#888888'});renderChEd();calc()}
 
-function renderScenarios(cash, months, rev, churnAnn, acv) {
-  const sc = [
-    {key:'down',label:'Downside',mult:{wr:0.75,acv:0.80,ch:1.30}},
-    {key:'base',label:'Base case',mult:{wr:1,acv:1,ch:1}},
-    {key:'up',  label:'Upside',  mult:{wr:1.35,acv:1.15,ch:0.70}}
-  ];
-  document.getElementById('sc-grid').innerHTML = sc.map(s=>{
-    const d = calcModel(cash,months,rev,churnAnn,acv,s.mult);
-    const rows = [
-      ['Win rate', fmtPct(d.wr)],
-      ['Effective ACV', fmt$(d.eAcv)],
-      ['Effective churn', fmtPct(d.eCh)],
-      ['—','—'],
-      ['Deals / year', fmtN(d.dealsAnn)],
-      ['AEs needed', fmtN(d.aes)],
-      ['SDRs needed', fmtN(d.sdrs)],
-      ['Total investment', fmt$(d.invest)],
-      ['Monthly burn', fmt$(d.burnMoFull)],
-      ['—','—'],
-      ['CAC', fmt$(d.cac)],
-      ['LTV', fmt$(d.ltv)],
-      ['Payback period', fmtMo(d.payback)],
-      ['LTV : CAC', fmtX(d.ltvcac)],
-      ['—','—'],
-      ['Runway', fmtMo(d.runway)],
-      ['Leads / year', fmtN(d.leads)],
-    ];
-    return `<div class="sc-card ${s.key}">
-      <span class="sc-badge">${s.label}</span>
-      ${rows.map(([l,v])=>l==='—'?'<div class="sc-divider"></div>':`<div class="sc-row"><span class="sc-row-label">${l}</span><span class="sc-row-val">${v}</span></div>`).join('')}
-    </div>`;
+// CHART
+function mkCh(id,type,labels,datasets,opts){
+  var ctx=gi(id);if(!ctx)return;
+  if(CH[id])CH[id].destroy();
+  var isD=type==='doughnut';
+  var showLegend=isD||(id==='rwy-chart');
+  var legPos=isD?'right':'bottom';
+  var o={
+    responsive:true,maintainAspectRatio:false,animation:{duration:300},
+    plugins:{
+      legend:{display:showLegend,position:legPos,labels:{color:'#7a7a7a',font:{family:'JetBrains Mono',size:10},boxWidth:8,padding:8,usePointStyle:true}},
+      tooltip:{backgroundColor:'#fff',borderColor:'#e4e4de',borderWidth:1,titleColor:'#1a1a1a',bodyColor:'#7a7a7a',titleFont:{family:'Plus Jakarta Sans',size:12,weight:'600'},bodyFont:{family:'JetBrains Mono',size:11},padding:10,callbacks:{label:function(c){return' '+fm(c.raw)}}}
+    },
+    scales:!isD?{
+      x:{ticks:{color:'#b0b0a8',font:{family:'JetBrains Mono',size:10},maxRotation:45},grid:{color:'rgba(0,0,0,0.04)',drawBorder:false}},
+      y:{ticks:{color:'#b0b0a8',font:{family:'JetBrains Mono',size:10},callback:function(v){return fm(v)}},grid:{color:'rgba(0,0,0,0.04)',drawBorder:false}}
+    }:undefined
+  };
+  if(opts&&opts.scales&&!isD)Object.assign(o.scales,opts.scales);
+  if(opts&&opts.plugins)Object.assign(o.plugins,opts.plugins);
+  CH[id]=new Chart(ctx,{type:type,data:{labels:labels,datasets:datasets},options:o});
+}
+
+// CONFIDENCE
+function calcConf(s){
+  var sc=100;
+  if(s.runway<6)sc-=35;else if(s.runway<12)sc-=15;
+  if(s.coverage<s.covTarget)sc-=25;else if(s.coverage<s.covTarget*1.2)sc-=10;
+  if(s.budgetGap>0)sc-=20;
+  if(s.winRate<0.15)sc-=10;
+  if(s.l2m<0.03)sc-=5;
+  return Math.max(5,Math.min(95,Math.round(sc)));
+}
+function cColor(sc){return sc>=70?'#00b97a':sc>=40?'#f5a623':'#f03e3e'}
+function cInterp(s,sc){
+  if(s.budgetGap>0)return'Moderate confidence — plan is underfunded by '+fm(s.budgetGap)+'.';
+  if(s.runway<6)return'High risk — GTM runway is critically short at '+s.runway+' months.';
+  if(s.runway<12)return'Moderate confidence — runway is below the 12-month safe zone.';
+  if(s.coverage<s.covTarget)return'Moderate confidence — pipeline coverage needs improvement.';
+  if(sc>=70)return'Strong confidence — runway, pipeline coverage, and SDR capacity are on track.';
+  return'Moderate confidence — review flagged risks before committing.';
+}
+function bigConstraint(s){
+  if(s.budgetGap>0)return'Capital (underfunded by '+fm(s.budgetGap)+')';
+  if(s.runway<6)return'Runway (only '+s.runway+' months — critical)';
+  if(s.runway<12)return'Runway ('+s.runway+' months — below 12-month safe zone)';
+  if(s.coverage<s.covTarget)return'Pipeline Generation ('+s.coverage.toFixed(1)+'x vs '+s.covTarget+'x needed)';
+  if(s.winRate<0.15)return'Conversion Rate (win rate '+Math.round(s.winRate*100)+'% — below 15%)';
+  var w=s.effRanked.length?s.effRanked[s.effRanked.length-1]:null;
+  if(w&&w.roi<1)return'Channel Efficiency ('+w.name+' ROI < 1x)';
+  if(s.sdrs<2)return'SDR Capacity ('+s.sdrs+' SDR — likely understaffed)';
+  return'Win Rate ('+Math.round(s.winRate*100)+'% — always room to improve)';
+}
+function specAction(s){
+  var er=s.effRanked;
+  if(s.budgetGap>0)return'Raise '+fm(s.budgetGap)+' in additional capital, or cut lowest-ROI channel spend immediately to extend runway.';
+  if(s.runway<6){var w=er.length?er[er.length-1]:null;var b=er.length?er[0]:null;if(w&&b)return'Cut '+w.name+' spend ('+w.roi.toFixed(1)+'x ROI). Reallocate to '+b.name+' ('+b.roi.toFixed(1)+'x ROI) to extend runway immediately.';return'Reduce GTM burn by 30% immediately — runway is critically short.';}
+  if(s.coverage<s.covTarget){var b2=er.length?er[0]:null;if(b2)return'Increase '+b2.name+' budget by 20% ('+b2.roi.toFixed(1)+'x ROI) — best leverage to close your pipeline coverage gap.';return'Increase outbound SDR activity to close the '+fm(s.pipeNeeded-s.pipeMo)+'/mo pipeline shortfall.';}
+  if(er.length>=2&&er[er.length-1].roi<1){var w2=er[er.length-1];var b3=er[0];var gain=w2.spend*0.25*(b3.roi-w2.roi);return'Move 25% of '+w2.name+' budget to '+b3.name+' — projected +'+fm(gain)+' pipeline/mo, +'+(gain/s.burnMo).toFixed(1)+' months runway.';}
+  return'Plan is on track. Focus on hiring SDR '+s.sdrs+' by '+mL(3)[2]+' to maximize your '+HZ+'-month pipeline.';
+}
+
+// FLAGS
+function buildFlags(s){
+  var f=[];
+  if(s.runway<6)f.push({t:'risk',i:'🔴',title:'Critical runway — only '+s.runway+' months left',desc:'At '+fm(s.burnMo)+'/mo burn you run out of capital before hitting target. Reduce spend or raise capital.',tab:'budget'});
+  else if(s.runway<12)f.push({t:'warn',i:'🟡',title:'Runway below 12 months ('+s.runway+' mo)',desc:'Consider fundraising or trimming low-ROI inbound spend before runway gets critical.',tab:'budget'});
+  if(s.budgetGap>0)f.push({t:'risk',i:'🔴',title:'Underfunded by '+fm(s.budgetGap),desc:'Required GTM budget is '+fm(s.burnMo*12)+'/yr but available capital is '+fm(s.cash)+'.',tab:'budget'});
+  if(s.sdrs>3&&s.sdrSpend>s.cash*0.3)f.push({t:'risk',i:'🔴',title:'SDR headcount consumes 30%+ of GTM budget',desc:'You need '+s.sdrs+' SDRs at '+fm(s.sdrSpend)+'/mo. Consider phased hiring.',tab:'sdr'});
+  if(s.coverage<s.covTarget)f.push({t:'risk',i:'🔴',title:'Pipeline coverage below '+s.covTarget+'x (currently '+s.coverage.toFixed(1)+'x)',desc:'Increase outbound activity or inbound spend to close the pipeline gap.',tab:'funnel'});
+  if(s.sdrs>1)f.push({t:'warn',i:'🟡',title:'You need '+s.sdrs+' SDRs — not 1',desc:'Revenue model: 1 SDR generates '+fm(s.revPerSDRmo)+'/mo. Your target requires '+s.sdrs+' fully ramped SDRs.',tab:'sdr'});
+  var worst=s.effRanked.length?s.effRanked[s.effRanked.length-1]:null;
+  if(worst&&worst.roi<1)f.push({t:'warn',i:'🟡',title:worst.name+' ROI is below 1x — consider cutting',desc:'Reallocate to '+s.effRanked[0].name+' which returns '+s.effRanked[0].roi.toFixed(1)+'x per dollar.',tab:'efficiency'});
+  var best=s.effRanked.length?s.effRanked[0]:null;
+  if(best&&best.roi>3)f.push({t:'tip',i:'💡',title:'Scale '+best.name+' — '+best.roi.toFixed(1)+'x ROI',desc:'Every $1 on '+best.name+' returns $'+best.roi.toFixed(1)+'. Your highest-leverage channel.',tab:'efficiency'});
+  if(s.inbMix<0.3)f.push({t:'tip',i:'💡',title:'Heavy outbound dependency',desc:'Only '+Math.round(s.inbMix*100)+'% of leads are inbound. Building inbound reduces SDR pressure long-term.',tab:'funnel'});
+  if(s.winRate<0.15)f.push({t:'warn',i:'🟡',title:'Win rate below 15% — check lead qualification',desc:'Tightening ICP criteria can dramatically improve funnel efficiency and reduce CAC.',tab:'funnel'});
+  return f;
+}
+
+// REALLOCATION — always top 2, fully dynamic
+function buildRealloc(s){
+  var ranked=s.effRanked;
+  if(!ranked||ranked.length<2)return'<p style="font-size:13px;color:var(--muted);padding:8px 0">Add more channels to see reallocation recommendations.</p>';
+  var moves=[];
+  for(var i=0;i<ranked.length-1;i++){
+    for(var j=ranked.length-1;j>i;j--){
+      var best=ranked[i];var worst=ranked[j];
+      if(worst.spend<=0||best.name===worst.name)continue;
+      var shift=worst.spend*0.25;
+      var pg=shift*(best.roi-worst.roi);
+      if(pg<=0)continue;
+      var rg=s.burnMo>0?pg/s.burnMo:0;
+      var eg=Math.round((best.roi/Math.max(worst.roi,0.01)-1)*100);
+      moves.push({from:worst.name,to:best.name,pipe:pg,runway:rg,eff:eg});
+    }
+  }
+  moves.sort(function(a,b){return b.pipe-a.pipe});
+  moves=moves.slice(0,2);
+  if(!moves.length)return'<p style="font-size:13px;color:var(--muted);padding:8px 0">Channel mix is balanced — no major reallocation needed.</p>';
+  return moves.map(function(m,idx){
+    var isTop=idx===0;
+    return'<div style="background:var(--surface);border:1px solid '+(isTop?'rgba(108,99,255,0.35)':'var(--border)')+';border-radius:10px;padding:14px 16px;margin-bottom:8px">'+
+      '<div style="font-size:13px;font-weight:600;color:var(--text);margin-bottom:8px">'+(isTop?'🔥 ':'')+'Move 25% budget from <strong>'+m.from+'</strong> → <strong>'+m.to+'</strong></div>'+
+      '<div style="display:flex;gap:14px;flex-wrap:wrap">'+
+        '<span style="font-size:12px;font-family:var(--mono);color:var(--muted)">📈 <strong style="color:var(--text)">+'+fm(m.pipe)+'</strong> pipeline/mo</span>'+
+        '<span style="font-size:12px;font-family:var(--mono);color:var(--muted)">⏱ <strong style="color:var(--text)">+'+m.runway.toFixed(1)+'</strong> months runway</span>'+
+        '<span style="font-size:12px;font-family:var(--mono);color:var(--muted)">💰 <strong style="color:var(--text)">+'+m.eff+'%</strong> revenue efficiency</span>'+
+      '</div>'+
+      '<div style="font-size:10px;color:var(--subtle);font-family:var(--mono);margin-top:6px">Ranked #'+(idx+1)+' by pipeline impact — updates live as you adjust channels</div>'+
+    '</div>';
   }).join('');
 }
 
-function renderSensitivity(rev, acv, cash) {
-  const B = BENCH();
-  const wrs  = [0.10,0.15,0.20,0.25,0.30,0.35];
-  const acvs = [10000,15000,20000,25000,30000,40000,50000];
-  const aes  = [1,2,3,4,5,6,8];
-  const cash_levels = [100000,250000,500000,750000,1000000,1500000,2000000];
+function mkC(l,v,s,ac){return'<div class="mc '+(ac||'ac-purple')+'"><div class="mc-label">'+l+'</div><div class="mc-val">'+v+'</div><div class="mc-sub">'+(s||'')+'</div></div>'}
+function mkF(type,icon,title,desc,tab){
+  var cl=tab?(' onclick="goTab(\''+tab+'\')"'):'';
+  return'<div class="flag '+type+'"'+cl+'><div class="flag-icon">'+icon+'</div><div class="flag-body"><div class="flag-title">'+title+'</div><div class="flag-desc">'+desc+'</div></div>'+(tab?'<div class="flag-arr">&#8594;</div>':'')+'</div>';
+}
 
-  function buildMatrix(tbl, rowVals, colVals, rowLblFn, colLblFn, cellFn, isBaseFn) {
-    const t = document.getElementById(tbl);
-    let html = '<thead><tr><th>↓ / →</th>'+colVals.map(c=>`<th>${colLblFn(c)}</th>`).join('')+'</tr></thead><tbody>';
-    rowVals.forEach(rv=>{
-      html+='<tr><td style="background:var(--ink);color:rgba(255,255,255,.7);font-weight:600">'+rowLblFn(rv)+'</td>';
-      colVals.forEach(cv=>{
-        const val = cellFn(rv,cv);
-        const isB = isBaseFn(rv,cv);
-        const cls = isB?'sens-base':val<=2?'sens-heat-low':val<=5?'sens-heat-mid':'sens-heat-high';
-        html+=`<td class="${cls}">${typeof val==='number'?val>999?'999+':val.toFixed(val<10?1:0):val}</td>`;
-      });
-      html+='</tr>';
-    });
-    t.innerHTML=html+'</tbody>';
+function buildTools(s){
+  var t=[];var big=s.sdrs>=4,highACV=s.acv>=50000,tight=s.runway<9,heavyInb=s.inbMix>0.5;
+  t.push({name:big?'Outreach':'Apollo.io',cat:'Sales Engagement',p:'Must-Have',why:big?'Enterprise-grade sequencing for '+s.sdrs+'+ SDR teams':'Prospecting + sequencing in one tool — ideal for lean SDR teams',cost:big?'$100/user':'$99',url:big?'https://outreach.io':'https://apollo.io'});
+  t.push({name:'HubSpot CRM',cat:'CRM',p:'Must-Have',why:'Track deals, pipeline and SDR activity. Free tier gets you far.',cost:'Free–$50',url:'https://hubspot.com'});
+  t.push({name:'Clay',cat:'Prospecting & Enrichment',p:'Must-Have',why:'Automates lead research and enrichment — critical for SDR efficiency.',cost:'$149',url:'https://clay.com'});
+  if(s.chanData.google&&s.chanData.google.spend>300)t.push({name:'Google Ads',cat:'Paid Search',p:'Must-Have',why:'Your plan allocates '+fm(s.chanData.google.spend)+'/mo to Google PPC.',cost:fm(s.chanData.google.spend),url:'https://ads.google.com'});
+  if(s.chanData.linkedin&&s.chanData.linkedin.spend>200)t.push({name:'LinkedIn Sales Navigator',cat:'Prospecting + Ads',p:'Must-Have',why:'LinkedIn is a meaningful channel. Sales Nav improves outbound targeting.',cost:'$99',url:'https://business.linkedin.com/sales-solutions'});
+  if(highACV)t.push({name:'Gong',cat:'Revenue Intelligence',p:'Must-Have',why:'High ACV deals benefit from call intelligence to improve close rates.',cost:'$100/user',url:'https://gong.io'});
+  if(heavyInb)t.push({name:'HubSpot Marketing Hub',cat:'Marketing Automation',p:'Must-Have',why:'With '+Math.round(s.inbMix*100)+'% inbound reliance, automation is essential.',cost:'$45',url:'https://hubspot.com/products/marketing'});
+  t.push({name:'Instantly.ai',cat:'Email Outreach',p:'Nice-to-Have',why:'Cold email at scale — domain warming and high-volume outbound sequences.',cost:'$37',url:'https://instantly.ai'});
+  t.push({name:'Ahrefs',cat:'SEO / Organic',p:'Nice-to-Have',why:'Drives content strategy and backlink growth for your organic channel.',cost:'$99',url:'https://ahrefs.com'});
+  t.push({name:'PartnerStack',cat:'Referral / Partnerships',p:'Nice-to-Have',why:'Makes your referral channel scalable with automated partner tracking.',cost:'$500',url:'https://partnerstack.com'});
+  if(!tight)t.push({name:'Clearbit',cat:'Data Enrichment',p:'Nice-to-Have',why:'Enriches inbound leads instantly — improves SDR prioritization speed.',cost:'$99',url:'https://clearbit.com'});
+  t.push({name:'Loom',cat:'Sales Enablement',p:'Optional',why:'Video prospecting improves reply rates on outbound sequences.',cost:'$12',url:'https://loom.com'});
+  t.push({name:'Notion',cat:'Sales Playbook',p:'Optional',why:'Document your ICP, sequences and objection handling as you scale.',cost:'$8',url:'https://notion.so'});
+  if(!tight&&s.sdrs>=2)t.push({name:'Chorus.ai',cat:'Call Intelligence',p:'Optional',why:'Alternative to Gong for call recording and coaching — lower cost.',cost:'$50/user',url:'https://chorus.ai'});
+  return t;
+}
+
+// MAIN CALC
+function calc(){
+  var acv=getRaw('i-acv'),win=nv('a-win');
+  var err=gi('err-box');
+  if(acv<=0||win<=0){err.classList.add('show');return}
+  err.classList.remove('show');
+  var rb=gi('rcbar');rb.classList.remove('go');void rb.offsetWidth;rb.classList.add('go');
+
+  var rev=getRaw('i-rev'),cash=getRaw('i-cash');
+  var winRate=win/100,m2o=nv('a-m2o')/100,l2m=nv('a-l2m')/100;
+  var mps=nv('a-mps')||15;
+  var sal=nv('a-sal'),tls=nv('a-tls'),ovh=nv('a-ovh');
+  var ramp=nv('a-rmp'),covTarget=nv('a-cov');
+  var sdrCost=sal+tls+ovh;
+  var totalPct=channels.reduce(function(s,c){return s+c.pct},0)||100;
+  var inbMix=Math.min(0.95,totalPct/100);
+  var revMo=rev/12;
+  var dealsTot=Math.ceil(rev/acv);
+  var dealsMo=Math.ceil(revMo/acv);
+  var oppsMo=dealsMo/winRate;
+  var mtgsMo=oppsMo/m2o;
+  var leadsMo=mtgsMo/l2m;
+  var pipeNeeded=revMo*covTarget;
+  var pipeMo=oppsMo*acv;
+  var coverage=pipeMo/revMo;
+  var inbL=leadsMo*inbMix;
+  var outbL=leadsMo*(1-inbMix);
+  var inbMtg=mtgsMo*inbMix;
+  var outbMtg=mtgsMo*(1-inbMix);
+  var inbOpp=oppsMo*inbMix;
+  var outbOpp=oppsMo*(1-inbMix);
+
+  // CHANNEL DATA (funnel model — for pipeline/lead tabs)
+  var chanData={outbound:{leads:outbL,spend:0,mtg:outbMtg,opp:outbOpp,pipe:outbOpp*acv,rev:outbOpp*winRate*acv,cac:0,roi:0,cpl:0,name:'Outbound (SDR)',color:'#6c63ff'}};
+  channels.forEach(function(c){
+    var frac=(c.pct/totalPct)*inbMix;
+    var leads=leadsMo*frac,spend=leads*c.cpl,mtg=leads*l2m,opp=mtg*m2o;
+    var pipe=opp*acv,rv=opp*winRate*acv;
+    var cac=opp*winRate>0?spend/(opp*winRate):0;
+    var roi=spend>0?rv/spend:0;
+    chanData[c.id]={leads:leads,spend:spend,mtg:mtg,opp:opp,pipe:pipe,rev:rv,cac:cac,roi:roi,cpl:c.cpl,name:c.name,color:c.color};
+  });
+
+  // SDR MODEL — revenue-based (primary)
+  var revPerSDRmo=mps*m2o*winRate*acv;
+  var revPerSDRyr=revPerSDRmo*12;
+  var pipePerSDRmo=mps*m2o*acv;
+  var pipePerSDRyr=pipePerSDRmo*12;
+  var sdrs=Math.ceil(revMo/revPerSDRmo)||1;
+  var sdrSpend=sdrs*sdrCost;
+  var inbSpend=channels.reduce(function(s,c){return s+(chanData[c.id]?chanData[c.id].spend:0)},0);
+  var burnMo=sdrSpend+inbSpend;
+  var runway=burnMo>0?Math.floor(cash/burnMo):99;
+  var budgetGap=Math.max(0,burnMo*12-cash);
+  var effRanked=channels.filter(function(c){return chanData[c.id]&&chanData[c.id].spend>0}).map(function(c){
+    var d=chanData[c.id];
+    return{name:d.name,color:d.color,roi:d.roi,cac:d.cac,spend:d.spend,rev:d.rev,cpl:d.cpl};
+  }).sort(function(a,b){return b.roi-a.roi});
+
+  S={rev,acv,cash,winRate,m2o,l2m,inbMix,sdrCost,ramp,covTarget,revMo,dealsTot,dealsMo,oppsMo,mtgsMo,leadsMo,pipeNeeded,pipeMo,coverage,inbL,outbL,inbMtg,outbMtg,inbOpp,outbOpp,chanData,sdrs,revPerSDRmo,revPerSDRyr,pipePerSDRmo,pipePerSDRyr,sdrSpend,inbSpend,burnMo,runway,budgetGap,effRanked,mps};
+
+  var score=calcConf(S);
+
+  // Revenue-adjusted runway
+  var adjRunway=99;
+  var tc2=cash;
+  for(var ri=0;ri<60;ri++){
+    var rin=revMo*(ri>=ramp?1:0.5)*(score/100);
+    tc2=tc2-burnMo+rin;
+    if(tc2<=0){adjRunway=ri+1;break;}
+  }
+  // Lowest cash
+  var lowestCash=cash,tc3=cash;
+  for(var li=0;li<HZ;li++){
+    var r3=revMo*(li>=ramp?1:0.5)*(score/100);
+    tc3=Math.max(0,tc3-burnMo+r3);
+    if(tc3<lowestCash)lowestCash=tc3;
   }
 
-  buildMatrix('sens1', acvs, wrs,
-    rv=>'$'+Math.round(rv/1000)+'K',
-    cv=>Math.round(cv*100)+'%',
-    (acv,wr)=>Math.ceil(Math.ceil(rev/acv)/(B.quota/acv)),
-    (acv,wr)=>Math.abs(acv-25000)<1&&Math.abs(wr-0.20)<0.01
-  );
+  var flags=buildFlags(S);
+  var risks=flags.filter(function(f){return f.t==='risk'}).length;
+  var nb=gi('nb-s');nb.textContent=risks||'';nb.style.display=risks?'':'none';
+  var moLabels=mL(HZ);
+  var totalRevTarget=rev*(HZ/12);
 
-  buildMatrix('sens2', acvs, wrs,
-    rv=>'$'+Math.round(rv/1000)+'K',
-    cv=>Math.round(cv*100)+'%',
-    (acv2,wr)=>{
-      const a=Math.ceil(Math.ceil(rev/acv2)/(B.quota/acv2));
-      const s=Math.ceil(a*B.sdrR);
-      const inv=(a*B.aeCost+s*B.sdrCost)*(1+B.oh)+(a+s)*B.rec;
-      return Math.round(inv/1000);
-    },
-    (acv2,wr)=>Math.abs(acv2-25000)<1&&Math.abs(wr-0.20)<0.01
-  );
+  // Cash flow 3 scenarios
+  var cf100=[],cfConf=[],cf40=[];
+  var c1=cash,c2=cash,c4=cash;
+  moLabels.forEach(function(_,i){
+    var base=revMo*(i>=ramp?1:0.5);
+    c1=Math.max(0,c1-burnMo+base);
+    c2=Math.max(0,c2-burnMo+base*(score/100));
+    c4=Math.max(0,c4-burnMo+base*0.4);
+    cf100.push(Math.round(c1));cfConf.push(Math.round(c2));cf40.push(Math.round(c4));
+  });
+  var projRevAtEnd=revMo*HZ*(score/100);
+  var projCashAtEnd=c2;
+  var projPipeAtEnd=pipeMo*HZ;
+  var pctTargetHit=totalRevTarget>0?Math.min(100,Math.round(projRevAtEnd/totalRevTarget*100)):0;
+  var aheadBehind=projRevAtEnd>=totalRevTarget?'Ahead':'Behind';
+  var constraint=bigConstraint(S);
+  var action=specAction(S);
+  var viable=runway>=6&&budgetGap<=0&&coverage>=covTarget*0.8;
+  var cCol=cColor(score);
 
-  buildMatrix('sens3', cash_levels, aes,
-    rv=>'$'+Math.round(rv/1000)+'K',
-    cv=>cv+' AEs',
-    (cash2,ae)=>{
-      const s=Math.ceil(ae*B.sdrR);
-      const bm=(ae*B.aeCost+s*B.sdrCost)*(1+B.oh)/12;
-      return bm>0?cash2/bm:999;
-    },
-    (cash2,ae)=>Math.abs(cash2-500000)<1&&ae===3
-  );
-}
+  // VERDICT
+  gi('verdict-box').innerHTML=
+    '<div class="verdict '+(viable?'viable':'not-viable')+'">'+
+    '<div class="v-top">'+
+      '<div class="v-left">'+
+        '<div class="v-status">'+(viable?'✅ Plan is viable':'❌ Plan not viable')+'</div>'+
+        '<div class="v-sentence">'+(viable?'Your plan is funded, staffed, and on track.':'You are underfunded or under-resourced to hit this target.')+'</div>'+
+        '<span class="v-constraint">Biggest constraint: '+constraint+'</span>'+
+      '</div>'+
+      '<div class="conf-wrap">'+
+        '<div class="conf-label">Confidence to hit target</div>'+
+        '<div class="conf-bar-outer"><div class="conf-bar-inner" style="width:'+score+'%;background:'+cCol+'"></div></div>'+
+        '<div class="conf-num" style="color:'+cCol+'">'+score+'%</div>'+
+        '<div class="conf-interp">'+(score>=70?'Strong':score>=40?'Moderate':'High Risk')+' — '+cInterp(S,score)+'</div>'+
+      '</div>'+
+    '</div>'+
+    '<div class="v-grid">'+
+      '<div class="v-item"><div class="v-item-label">SDRs needed</div><div class="v-item-val">'+sdrs+' fully ramped</div></div>'+
+      '<div class="v-item"><div class="v-item-label">Cash gap</div><div class="v-item-val">'+(budgetGap>0?'❌ '+fm(budgetGap):'✅ Fully funded')+'</div></div>'+
+      '<div class="v-item"><div class="v-item-label">GTM runway</div><div class="v-item-val">'+runway+(runway===99?'+':" mo")+'</div></div>'+
+      '<div class="v-item"><div class="v-item-label">Pipeline coverage</div><div class="v-item-val">'+coverage.toFixed(1)+'x vs '+covTarget+'x</div></div>'+
+    '</div>'+
+    '<div class="v-action">👉 <strong>Immediate action:</strong> '+action+'</div>'+
+    '<div class="v-cta">'+
+      '<div class="v-cta-text">🔥 You\'ve unlocked your high-level GTM plan.<span>'+(viable?'Ready to execute? Get a customized execution plan.':'Your plan has gaps. Book a free audit — we\'ll fix them.')+'</span></div>'+
+      '<a class="v-cta-btn" href="https://cal.com/arbaaz-khan/revenue-engine-audit" target="_blank">📅 Unlock Full GTM Plan</a>'+
+    '</div></div>';
 
-function update() {
-  const cash=inp('i_cash'), months=Math.max(1,inp('i_months')), rev=inp('i_rev'),
-        churn=inp('i_churn')/100, acv=inp('i_acv');
-  const d = calcModel(cash, months, rev, churn, acv, null);
-  renderSummary(d, cash, months, rev);
-  renderForecast(d.moData);
-  const activeTab = document.querySelector('.panel.active').id;
-  if(activeTab==='panel-charts') renderCharts(d.moData);
-  renderScenarios(cash, months, rev, churn, acv);
-  renderSensitivity(rev, acv, cash);
-}
+  // SUMMARY CARDS
+  gi('s-cards').innerHTML=
+    mkC('Annual Target',fm(rev),'revenue goal','ac-purple')+
+    mkC('Horizon Target',fm(totalRevTarget),HZ+' month plan','ac-blue')+
+    mkC('SDRs Needed',sdrs,'fully ramped','ac-orange')+
+    mkC('Monthly Burn',fm(burnMo),'GTM spend/mo','ac-green')+
+    mkC('Burn-Only Runway',runway+(runway===99?'+':'')+' mo','no revenue assumed',runway<6?'ac-danger':runway<12?'ac-yellow':'ac-green')+
+    mkC('Revenue-Adj Runway',adjRunway+(adjRunway===99?'+':'')+' mo','at '+score+'% confidence',adjRunway<6?'ac-danger':adjRunway<12?'ac-yellow':'ac-green')+
+    mkC('Pipeline Coverage',coverage.toFixed(1)+'x','vs '+covTarget+'x target',coverage<covTarget?'ac-danger':'ac-green');
 
-function switchTab(name, btn) {
-  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
-  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
-  btn.classList.add('active');
-  document.getElementById('panel-'+name).classList.add('active');
-  if(name==='charts'){
-    const cash=inp('i_cash'),months=Math.max(1,inp('i_months')),rev=inp('i_rev'),churn=inp('i_churn')/100,acv=inp('i_acv');
-    setTimeout(()=>renderCharts(calcModel(cash,months,rev,churn,acv,null).moData),30);
+  // PROJECTED STATE
+  gi('proj-hd').textContent='Projected State at '+moLabels[moLabels.length-1]+' ('+HZ+' months)';
+  gi('proj-grid').innerHTML=
+    '<div class="proj-item"><div class="proj-item-label">Cumulative Revenue</div><div class="proj-item-val">'+fm(projRevAtEnd)+'</div><div class="proj-item-sub">'+pctTargetHit+'% of target</div></div>'+
+    '<div class="proj-item"><div class="proj-item-label">Ending Cash</div><div class="proj-item-val" style="color:'+(projCashAtEnd<burnMo*3?'var(--red)':'var(--green)')+'">'+fm(projCashAtEnd)+'</div><div class="proj-item-sub">at month '+HZ+'</div></div>'+
+    '<div class="proj-item"><div class="proj-item-label">Lowest Cash</div><div class="proj-item-val" style="color:'+(lowestCash<burnMo*2?'var(--red)':'var(--yellow)')+'">'+fm(lowestCash)+'</div><div class="proj-item-sub">minimum during plan</div></div>'+
+    '<div class="proj-item"><div class="proj-item-label">Pipeline Built</div><div class="proj-item-val">'+fm(projPipeAtEnd)+'</div><div class="proj-item-sub">'+HZ+' months</div></div>'+
+    '<div class="proj-item"><div class="proj-item-label">SDRs Ramped</div><div class="proj-item-val">'+sdrs+'</div><div class="proj-item-sub">by month '+Math.min(ramp+1,HZ)+'</div></div>'+
+    '<div class="proj-item"><div class="proj-item-label">Run Rate Status</div><div class="proj-item-val" style="color:'+(aheadBehind==='Ahead'?'var(--green)':'var(--red)')+'">'+aheadBehind+'</div><div class="proj-item-sub">vs '+HZ+'-month target</div></div>';
+
+  gi('s-flags').innerHTML=flags.slice(0,5).map(function(f){return mkF(f.t,f.i,f.title,f.desc,f.tab)}).join('');
+  gi('s-realloc').innerHTML='<div class="section-hd">Recommended Reallocation Moves</div>'+buildRealloc(S);
+
+  // REVENUE TAB
+  gi('r-cards').innerHTML=mkC('Annual Target',fm(rev),'','ac-purple')+mkC('Monthly Target',fm(revMo),'','ac-green')+mkC('Horizon Target',fm(totalRevTarget),HZ+' months','ac-blue')+mkC('Total Deals',dealsTot,'this year','ac-orange');
+  mkCh('rev-chart','line',moLabels,[
+    {label:'Cumulative Revenue',data:moLabels.map(function(_,i){return Math.round(revMo*(i+1))}),borderColor:'#6c63ff',backgroundColor:'rgba(108,99,255,0.07)',fill:true,tension:0.4,pointRadius:3,borderWidth:2},
+    {label:'Target Pace',data:moLabels.map(function(_,i){return Math.round(rev*(i+1)/12)}),borderColor:'#f03e3e',borderDash:[5,4],backgroundColor:'transparent',pointRadius:0,borderWidth:1.5}
+  ]);
+  gi('r-flags').innerHTML=flags.filter(function(f){return f.tab==='revenue'}).map(function(f){return mkF(f.t,f.i,f.title,f.desc,f.tab)}).join('');
+
+  // FUNNEL + LEADS + PIPELINE TAB (keeps lead/pipeline model)
+  gi('fn-cards').innerHTML=mkC('Leads/Month',fn(Math.ceil(leadsMo)),'total','ac-purple')+mkC('Meetings/Month',fn(Math.ceil(mtgsMo)),'to book','ac-green')+mkC('Opps/Month',fn(Math.ceil(oppsMo)),'to create','ac-orange')+mkC('Deals/Month',fn(Math.ceil(dealsMo)),'to close','ac-blue');
+  var fMax=Math.ceil(leadsMo)||1;
+  gi('fnl-bars').innerHTML=[{n:'Leads',v:Math.ceil(leadsMo),c:'#6c63ff'},{n:'Meetings',v:Math.ceil(mtgsMo),c:'#00b97a'},{n:'Opps',v:Math.ceil(oppsMo),c:'#f5a623'},{n:'Deals',v:Math.ceil(dealsMo),c:'#ff7043'}].map(function(f){
+    var w=Math.max(4,Math.round(f.v/fMax*100));
+    return'<div class="fnl-row"><div class="fnl-name">'+f.n+'</div><div class="fnl-outer"><div class="fnl-inner" style="width:'+w+'%;background:'+f.c+'">'+fn(f.v)+'</div></div><div class="fnl-pct">'+Math.round(f.v/fMax*100)+'%</div></div>';
+  }).join('');
+  gi('l-cards').innerHTML=mkC('Total Leads/Mo',fn(Math.ceil(leadsMo)),'combined','ac-purple')+mkC('Outbound (SDR)',fn(Math.ceil(outbL)),Math.round((1-inbMix)*100)+'% of total','ac-orange')+mkC('Inbound Total',fn(Math.ceil(inbL)),Math.round(inbMix*100)+'% of total','ac-green')+mkC('Inbound Meetings',fn(Math.ceil(inbMtg)),'from inbound','ac-blue');
+  var allK=['outbound'].concat(channels.map(function(c){return c.id}));
+  mkCh('donut-chart','doughnut',allK.map(function(k){return chanData[k]?chanData[k].name:''}),
+    [{data:allK.map(function(k){return chanData[k]?Math.round(chanData[k].leads):0}),backgroundColor:allK.map(function(k){return chanData[k]?chanData[k].color:'#ccc'}),borderWidth:2,borderColor:'#fff',hoverOffset:4}]);
+  gi('ch-bars').innerHTML=allK.map(function(k){var d=chanData[k];if(!d)return'';var w=leadsMo>0?Math.max(2,Math.round(d.leads/leadsMo*100)):0;return'<div class="prog-wrap"><div class="prog-hd"><span class="prog-name">'+d.name+'</span><span class="prog-val" style="color:'+d.color+'">'+Math.ceil(d.leads)+' leads</span></div><div class="prog-outer"><div class="prog-inner" style="width:'+w+'%;background:'+d.color+'"></div></div></div>'}).join('');
+  gi('p-cards').innerHTML=mkC('Total Pipeline/Mo',fm(pipeMo),'generated','ac-purple')+mkC('Pipeline Coverage',coverage.toFixed(1)+'x','vs '+covTarget+'x target',coverage<covTarget?'ac-danger':'ac-green')+mkC('Outbound Pipeline',fm(outbOpp*acv),'from SDRs','ac-orange')+mkC('Inbound Pipeline',fm(inbOpp*acv),'from channels','ac-blue');
+  mkCh('pipe-chart','bar',allK.map(function(k){return chanData[k]?chanData[k].name:''}),
+    [{label:'Pipeline ($)',data:allK.map(function(k){return chanData[k]?Math.round(chanData[k].pipe):0}),backgroundColor:allK.map(function(k){return chanData[k]?chanData[k].color:'#ccc'}),borderRadius:6,borderSkipped:false,maxBarThickness:36}]);
+  gi('fn-flags').innerHTML=flags.map(function(f){return mkF(f.t,f.i,f.title,f.desc,f.tab)}).join('');
+
+  // SDR TAB — revenue-based model
+  gi('sdr-anchor-box').innerHTML=
+    '<div class="sdr-anchor">'+
+    '<div class="sdr-anchor-main">1 SDR = '+fm(revPerSDRmo)+' revenue/month</div>'+
+    '<div class="sdr-anchor-derives">'+
+      '<span class="sdr-derive-item">→ <strong>'+mps+' meetings/mo</strong></span>'+
+      '<span class="sdr-derive-item">→ <strong>'+Math.round(mps*m2o*10)/10+' opps/mo</strong></span>'+
+      '<span class="sdr-derive-item">→ <strong>'+Math.round(mps*m2o*winRate*100)/100+' deals/mo</strong></span>'+
+      '<span class="sdr-derive-item">→ <strong>'+fm(revPerSDRyr)+' revenue/yr</strong></span>'+
+    '</div>'+
+    '<div style="font-size:11px;color:var(--muted);font-family:var(--mono);margin-top:8px;padding-top:8px;border-top:1px solid var(--border)">'+
+      'SDRs needed = Required monthly revenue ÷ Revenue per SDR &nbsp;|&nbsp; Assumes fully ramped SDR (after '+ramp+' months ramp)'+
+    '</div>'+
+    '<div style="font-size:12px;color:var(--text);margin-top:8px;padding:10px 12px;background:rgba(108,99,255,0.06);border-radius:8px;border-left:3px solid var(--purple);line-height:1.5">'+
+      '💡 Inbound reduces outbound effort, but does not change the revenue capacity required from SDRs.'+
+    '</div></div>';
+  gi('sd-cards').innerHTML=
+    mkC('SDRs Required',sdrs,'= monthly target ÷ revenue/SDR','ac-purple')+
+    mkC('Revenue/SDR/mo',fm(revPerSDRmo),'fully ramped','ac-green')+
+    mkC('Revenue/SDR/yr',fm(revPerSDRyr),'annual output','ac-orange')+
+    mkC('Pipeline/SDR/mo',fm(pipePerSDRmo),'mtgs × m2o × ACV','ac-blue')+
+    mkC('Meetings/SDR/mo',mps,'benchmark','ac-yellow')+
+    mkC('Total SDR Spend',fm(sdrSpend),'all SDRs/mo','ac-pink');
+  var sLbls=Array.from({length:Math.max(sdrs,1)},function(_,i){return'SDR '+(i+1)});
+  mkCh('sdr-chart','bar',sLbls,[
+    {label:'Revenue/yr',data:sLbls.map(function(){return Math.round(revPerSDRyr)}),backgroundColor:'rgba(0,185,122,0.75)',borderRadius:5,borderSkipped:false,maxBarThickness:28},
+    {label:'Pipeline/yr',data:sLbls.map(function(){return Math.round(pipePerSDRyr)}),backgroundColor:'rgba(108,99,255,0.75)',borderRadius:5,borderSkipped:false,maxBarThickness:28}
+  ]);
+  gi('sd-flags').innerHTML=flags.filter(function(f){return f.tab==='sdr'}).map(function(f){return mkF(f.t,f.i,f.title,f.desc,f.tab)}).join('');
+
+  // BUDGET TAB
+  gi('feasibility-box').innerHTML='<div class="feasibility"><div class="feas-title">Capital Feasibility Check</div>'+
+    '<div class="feas-row"><span class="feas-label">Required annual GTM budget</span><span class="feas-val">'+fm(burnMo*12)+'</span></div>'+
+    '<div class="feas-row"><span class="feas-label">Available GTM budget</span><span class="feas-val">'+fm(cash)+'</span></div>'+
+    '<div class="feas-row"><span class="feas-label">Monthly burn</span><span class="feas-val">'+fm(burnMo)+'</span></div>'+
+    '<div class="feas-row"><span class="feas-label">Gap</span><span class="feas-val '+(budgetGap>0?'bad':'ok')+'">'+(budgetGap>0?'❌ Underfunded by '+fm(budgetGap):'✅ Fully funded')+'</span></div></div>';
+  gi('b-cards').innerHTML=
+    mkC('Total Burn/Mo',fm(burnMo),'GTM spend','ac-purple')+
+    mkC('SDR Spend/Mo',fm(sdrSpend),'outbound','ac-orange')+
+    mkC('Inbound Spend/Mo',fm(inbSpend),'all channels','ac-blue')+
+    mkC('Burn-Only Runway',runway+(runway===99?'+':'')+' mo','worst case',runway<6?'ac-danger':runway<12?'ac-yellow':'ac-green')+
+    mkC('Revenue-Adj Runway',adjRunway+(adjRunway===99?'+':'')+' mo','at '+score+'% confidence',adjRunway<6?'ac-danger':adjRunway<12?'ac-yellow':'ac-green')+
+    mkC('Ending Cash',fm(projCashAtEnd),'at month '+HZ,projCashAtEnd<burnMo*3?'ac-danger':'ac-green')+
+    mkC('Lowest Cash',fm(lowestCash),'min during plan',lowestCash<burnMo*2?'ac-danger':'ac-yellow');
+  gi('alloc-grid').innerHTML='<div class="alloc-card"><div class="alloc-label">Outbound (SDR)</div><div class="alloc-val" style="color:#6c63ff">'+fm(sdrSpend)+'</div><div class="alloc-sub">per month</div></div>'+
+    channels.map(function(c){var d=chanData[c.id];return'<div class="alloc-card"><div class="alloc-label">'+c.name+'</div><div class="alloc-val" style="color:'+c.color+'">'+fm(d?d.spend:0)+'</div><div class="alloc-sub">per month</div></div>'}).join('');
+  mkCh('rwy-chart','line',moLabels,[
+    {label:'Best case — 100% revenue',data:cf100,borderColor:'#00b97a',backgroundColor:'transparent',tension:0.3,pointRadius:2,borderWidth:2,borderDash:[4,3]},
+    {label:'Your plan — '+score+'% confidence',data:cfConf,borderColor:'#f5a623',backgroundColor:'rgba(245,166,35,0.08)',fill:true,tension:0.3,pointRadius:3,borderWidth:2.5},
+    {label:'Downside — 40% confidence',data:cf40,borderColor:'#f03e3e',backgroundColor:'transparent',tension:0.3,pointRadius:2,borderWidth:1.5,borderDash:[4,4]}
+  ]);
+  gi('b-flags').innerHTML=flags.filter(function(f){return f.tab==='budget'}).map(function(f){return mkF(f.t,f.i,f.title,f.desc,f.tab)}).join('');
+
+  // CHANNEL ROI TAB
+  gi('e-cards').innerHTML=
+    mkC('Best Channel',effRanked.length?effRanked[0].name:'—','highest ROI','ac-green')+
+    mkC('Best ROI',effRanked.length?effRanked[0].roi.toFixed(1)+'x':'—','per $1 spent','ac-green')+
+    mkC('Worst Channel',effRanked.length?effRanked[effRanked.length-1].name:'—','lowest ROI','ac-red')+
+    mkC('Worst ROI',effRanked.length?effRanked[effRanked.length-1].roi.toFixed(1)+'x':'—','per $1 spent','ac-danger');
+  gi('realloc-cards').innerHTML=buildRealloc(S);
+  if(effRanked.length){
+    mkCh('eff-chart','bar',effRanked.map(function(d){return d.name}),
+      [{label:'Revenue per $1',data:effRanked.map(function(d){return parseFloat(d.roi.toFixed(2))}),backgroundColor:effRanked.map(function(d){return d.roi>=2?'#00b97a':d.roi>=1?'#f5a623':'#f03e3e'}),borderRadius:6,borderSkipped:false,maxBarThickness:36}],
+      {scales:{y:{ticks:{callback:function(v){return v+'x'},color:'#b0b0a8',font:{family:'JetBrains Mono',size:10}},grid:{color:'rgba(0,0,0,0.04)',drawBorder:false}},x:{ticks:{color:'#b0b0a8',font:{family:'JetBrains Mono',size:10}},grid:{color:'rgba(0,0,0,0.04)',drawBorder:false}}},plugins:{tooltip:{callbacks:{label:function(c){return' '+c.raw.toFixed(2)+'x ROI'}}}}});
   }
+  gi('eff-tbl').innerHTML='<thead><tr><th>Channel</th><th>CPL</th><th>CAC</th><th>Revenue</th><th>ROI</th><th>Action</th></tr></thead><tbody>'+
+    effRanked.map(function(d,i){var a=i===0?'<span class="bdg bdg-ok">Scale up</span>':d.roi>=1?'<span class="bdg bdg-warn">Maintain</span>':'<span class="bdg bdg-bad">Cut / Review</span>';return'<tr><td style="font-weight:500">'+d.name+'</td><td>$'+d.cpl+'</td><td>'+fm(d.cac)+'</td><td>'+fm(d.rev)+'</td><td style="font-weight:600">'+d.roi.toFixed(1)+'x</td><td>'+a+'</td></tr>'}).join('')+'</tbody>';
+  renderChEd();
+  gi('e-flags').innerHTML=flags.map(function(f){return mkF(f.t,f.i,f.title,f.desc,f.tab)}).join('');
+
+  // GTM EXPENSE TAB
+  var bCPL=leadsMo>0?burnMo/leadsMo:0,cPM=mtgsMo>0?burnMo/mtgsMo:0,cPO=oppsMo>0?burnMo/oppsMo:0,cPD=dealsMo>0?burnMo/dealsMo:0;
+  gi('exp-cards').innerHTML=mkC('Total GTM/mo',fm(burnMo),'','ac-purple')+mkC('SDR Spend/mo',fm(sdrSpend),'outbound','ac-orange')+mkC('Inbound Spend/mo',fm(inbSpend),'channels','ac-blue')+mkC('Cost per Lead',fm(bCPL),'blended','ac-green')+mkC('Cost per Meeting',fm(cPM),'blended','ac-yellow')+mkC('Cost per Opp',fm(cPO),'blended','ac-pink')+mkC('Cost per Deal (CAC)',fm(cPD),'blended','ac-red');
+  var expL=moLabels;
+  var chDs=channels.map(function(c){var d=chanData[c.id];return{label:c.name,data:expL.map(function(){return Math.round(d?d.spend:0)}),backgroundColor:c.color,stack:'spend',borderRadius:0,borderSkipped:false}});
+  mkCh('exp-stack-chart','bar',expL,[{label:'SDR Cost',data:expL.map(function(){return Math.round(sdrSpend)}),backgroundColor:'#6c63ff',stack:'spend',borderRadius:0,borderSkipped:false}].concat(chDs));
+  mkCh('exp-donut-chart','doughnut',['SDR Cost'].concat(channels.map(function(c){return c.name})),
+    [{data:[Math.round(sdrSpend)].concat(channels.map(function(c){return Math.round(chanData[c.id]?chanData[c.id].spend:0)})),backgroundColor:['#6c63ff'].concat(channels.map(function(c){return c.color})),borderWidth:2,borderColor:'#fff',hoverOffset:4}]);
+  var cplD=moLabels.map(function(_,i){var rf=i<ramp?0.5:1;var el=leadsMo*rf;return el>0?Math.round((burnMo*(0.8+0.2*rf))/el):0});
+  mkCh('exp-cpl-chart','line',moLabels,[{label:'Cost per Lead',data:cplD,borderColor:'#6c63ff',backgroundColor:'rgba(108,99,255,0.07)',fill:true,tension:0.4,pointRadius:3,borderWidth:2}]);
+  gi('exp-tbl').innerHTML='<thead><tr><th>Month</th><th>SDR Cost</th><th>Inbound Spend</th><th>Total Burn</th><th>Revenue In ('+score+'%)</th><th>Net Cash Flow</th></tr></thead><tbody>'+
+    moLabels.map(function(mo,i){var rf=i<ramp?0.5:1;var rin=Math.round(revMo*rf*(score/100));var net=rin-Math.round(burnMo);return'<tr><td>'+mo+'</td><td>'+fm(sdrSpend)+'</td><td>'+fm(inbSpend)+'</td><td>'+fm(burnMo)+'</td><td>'+fm(rin)+'</td><td style="color:'+(net>=0?'var(--green)':'var(--red)')+'">'+fm(net)+'</td></tr>'}).join('')+'</tbody>';
+  var expF=[];
+  var sPct=burnMo>0?Math.round(sdrSpend/burnMo*100):0;
+  if(sPct>60)expF.push({t:'warn',i:'🟡',title:'SDR costs are '+sPct+'% of GTM budget — above 50% benchmark',desc:'Consider investing more in inbound channels to balance the mix.',tab:'efficiency'});
+  if(bCPL>200)expF.push({t:'warn',i:'🟡',title:'Blended cost per lead is '+fm(bCPL)+' — above $200 benchmark',desc:'Review channel efficiency and consider shifting budget to lower-CPL sources.',tab:'efficiency'});
+  expF.push({t:'tip',i:'💡',title:'GTM break-even at month '+Math.ceil(burnMo/Math.max(revMo*(score/100),1)),desc:'At '+score+'% confidence, revenue from closed deals begins to offset GTM burn at this point.',tab:'expense'});
+  gi('exp-flags').innerHTML=expF.map(function(f){return mkF(f.t,f.i,f.title,f.desc,f.tab)}).join('');
+
+  // HIRING TAB
+  gi('sdr-rec').textContent=sdrs;
+  updateHiring();
+
+  // TOOLS TAB
+  gi('tools-list').innerHTML=buildTools(S).map(function(t){var cl=t.p==='Must-Have'?'t-must':t.p==='Nice-to-Have'?'t-nice':'t-opt';return'<div class="tool-card"><div class="t-priority '+cl+'">'+t.p+'</div><div class="t-info"><div class="t-name">'+t.name+'</div><div class="t-cat">'+t.cat+'</div><div class="t-why">'+t.why+'</div></div><div class="t-right"><div class="t-cost">'+t.cost+'/mo</div><a class="t-visit" href="'+t.url+'" target="_blank">Visit &#8599;</a></div></div>'}).join('');
+
+  // INTELLIGENCE TAB
+  gi('all-flags').innerHTML=flags.map(function(f){return mkF(f.t,f.i,f.title,f.desc,f.tab)}).join('')||'<div style="color:var(--muted);font-size:13px;font-family:var(--mono);padding:16px 0">No flags — your plan looks healthy.</div>';
 }
 
-function toggleBench() {
-  const sec=document.getElementById('benchSection');
-  const btn=document.getElementById('benchToggle');
-  sec.classList.toggle('open');
-  btn.classList.toggle('open');
+// HIRING PLAN
+function updateHiring(){
+  if(!S.sdrs)return;
+  var fSDRs=parseInt(gi('founder-sdrs').value)||1;
+  var rec=S.sdrs;
+  var inp=gi('founder-sdrs'),status=gi('sdr-status');
+  var cl=fSDRs>=rec?'ok':fSDRs===rec-1?'warn':'bad';
+  var tx=fSDRs>=rec?'✓ Fully staffed':fSDRs===rec-1?'~ 1 SDR short':'⚠ Understaffed by '+(rec-fSDRs);
+  inp.className='sdr-inp '+cl;status.className='sdr-status '+cl;status.textContent=tx;
+  var grid=gi('hire-grid');
+  var ev={};
+  if(grid)grid.querySelectorAll('[data-sdr]').forEach(function(el){ev[el.getAttribute('data-sdr')]=parseInt(el.value)||0});
+  if(grid)grid.innerHTML='';
+  var inputs=[];
+  var moL=mL(HZ);
+  for(var i=0;i<fSDRs;i++){
+    var def=Math.min(i*2+1,HZ);
+    var val=ev[i]||def;
+    inputs.push(val);
+    var cashAtMo=S.cash-S.burnMo*val;
+    var ok=cashAtMo>=S.sdrCost*3;
+    var wrap=document.createElement('div');wrap.className='hire-sdr';
+    wrap.innerHTML='<div class="hire-sdr-label">SDR '+(i+1)+'</div><input type="number" class="hire-mo-inp'+(ok?'':" cash-warn")+'" data-sdr="'+i+'" value="'+val+'" min="1" max="'+HZ+'" oninput="updateHiring()">';
+    if(grid)grid.appendChild(wrap);
+  }
+  var ramp=S.ramp||3,ppm=S.pipePerSDRmo||0;
+  var capD=[],pipeD=[],rows=[];
+  for(var mo=1;mo<=HZ;mo++){
+    var eff=0,act=0;
+    inputs.forEach(function(hm){if(mo>=hm){act++;eff+=(mo-hm)<ramp?0.5:1;}});
+    capD.push(parseFloat(eff.toFixed(1)));pipeD.push(Math.round(eff*ppm));
+    rows.push({mo:moL[mo-1]||'Mo '+mo,act:act,eff:parseFloat(eff.toFixed(1)),pipe:eff*ppm});
+  }
+  mkCh('hire-cap-chart','line',moL,[
+    {label:'Effective SDRs',data:capD,borderColor:'#6c63ff',backgroundColor:'rgba(108,99,255,0.07)',fill:true,tension:0.3,pointRadius:3,borderWidth:2},
+    {label:'Full Capacity',data:moL.map(function(){return fSDRs}),borderColor:'#e4e4de',borderDash:[4,4],backgroundColor:'transparent',pointRadius:0,borderWidth:1.5}
+  ],{scales:{y:{ticks:{callback:function(v){return v+' SDR'},color:'#b0b0a8',font:{family:'JetBrains Mono',size:10}},grid:{color:'rgba(0,0,0,0.04)',drawBorder:false}},x:{ticks:{color:'#b0b0a8',font:{family:'JetBrains Mono',size:10},maxRotation:45},grid:{color:'rgba(0,0,0,0.04)',drawBorder:false}}}});
+  mkCh('hire-pipe-chart','bar',moL,[{label:'Pipeline ($)',data:pipeD,backgroundColor:pipeD.map(function(v,i){return capD[i]<fSDRs?'rgba(108,99,255,0.5)':'rgba(108,99,255,0.85)'}),borderRadius:4,borderSkipped:false,maxBarThickness:28}]);
+  var totEff=capD.reduce(function(a,b){return a+b},0);
+  var rampGap=(fSDRs*HZ-totEff)*ppm;
+  var fcMo=0;for(var j=0;j<capD.length;j++){if(capD[j]>=fSDRs){fcMo=j+1;break}}
+  gi('h-cards').innerHTML=mkC('Your SDR Plan',fSDRs,'planned',fSDRs>=rec?'ac-green':'ac-danger')+mkC('Recommended',rec,'SDRs needed','ac-purple')+mkC('Full Capacity',fcMo?(moL[fcMo-1]||'Mo '+fcMo):'Not in horizon','all SDRs ramped',fcMo&&fcMo<=Math.floor(HZ/2)?'ac-green':'ac-yellow')+mkC('Ramp Pipeline Gap',fm(rampGap),'lost to ramp time','ac-orange');
+  gi('hire-tbl').innerHTML='<thead><tr><th>Month</th><th>Active SDRs</th><th>Effective (ramped)</th><th>Pipeline / mo</th><th>Status</th></tr></thead><tbody>'+
+    rows.map(function(r){var st=r.eff>=fSDRs?'<span class="bdg bdg-ok">Full capacity</span>':r.eff>0?'<span class="bdg bdg-warn">Ramping</span>':'<span class="bdg" style="background:var(--surface2);color:var(--subtle)">Not started</span>';return'<tr><td>'+r.mo+'</td><td>'+r.act+'</td><td>'+r.eff+'</td><td>'+fm(r.pipe)+'</td><td>'+st+'</td></tr>'}).join('')+'</tbody>';
+  var hf=[];
+  if(fSDRs<rec)hf.push({t:'risk',i:'🔴',title:'Understaffed by '+(rec-fSDRs)+' SDR(s) — revenue gap: '+fm((rec-fSDRs)*S.revPerSDRmo)+'/mo',desc:'Your plan has '+fSDRs+' SDRs but the model requires '+rec+' to hit your revenue target.',tab:'sdr'});
+  if(rampGap>0)hf.push({t:'warn',i:'🟡',title:'Ramp period costs '+fm(rampGap)+' in pipeline',desc:'New SDRs at 50% capacity for '+ramp+' months each. Hire earlier to offset ramp losses.',tab:'hiring'});
+  if(fcMo>Math.floor(HZ/2))hf.push({t:'warn',i:'🟡',title:'Full SDR capacity not reached until '+(fcMo?(moL[fcMo-1]||'Mo '+fcMo):'end of horizon'),desc:'Back-loaded hiring means a slow start. Consider hiring SDR 1 in month 1.',tab:'hiring'});
+  inputs.forEach(function(hm,i){var ca=S.cash-S.burnMo*hm;if(ca<S.sdrCost*3)hf.push({t:'risk',i:'🔴',title:'Cash too low to hire SDR '+(i+1)+' in '+(moL[hm-1]||'Mo '+hm),desc:'Cash at that month is '+fm(ca)+'. Need at least '+fm(S.sdrCost*3)+' to onboard safely.',tab:'budget'})});
+  gi('h-flags').innerHTML=hf.map(function(f){return mkF(f.t,f.i,f.title,f.desc,f.tab)}).join('')||'<div style="color:var(--muted);font-size:13px;font-family:var(--mono);padding:8px 0">Hiring plan looks healthy.</div>';
+  gi('hire-note').textContent=inputs.map(function(m,i){return'SDR '+(i+1)+' → '+(moL[m-1]||'Mo '+m)}).join(' · ');
 }
 
-document.querySelectorAll('input').forEach(i=>i.addEventListener('input',update));
-update();
+// INIT
+renderChEd();
+calc();
+
 </script>
 </body>
 </html>
